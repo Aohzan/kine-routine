@@ -8,6 +8,7 @@ import { render } from 'preact';
 import { App } from './app';
 import { locale } from './i18n';
 import { listenToHash } from './router';
+import { persistPrograms } from './storage/programs';
 import { persistSettings, settings } from './storage/settings';
 
 effect(() => {
@@ -18,6 +19,7 @@ effect(() => {
   else root.dataset.theme = theme;
 });
 persistSettings();
+persistPrograms();
 listenToHash();
 
 const root = document.getElementById('app');

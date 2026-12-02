@@ -5,15 +5,15 @@ import { stopVoice } from '../../cues/voice';
 import { keepScreenOn, releaseScreen } from '../../cues/wake-lock';
 import type { Program } from '../../domain/types';
 import { createPlayer, remainingSeconds } from '../../engine/player';
-import { activeStage } from '../../engine/progression';
-import { buildSteps, isEffort, type Step, totalSeconds } from '../../engine/steps';
+import { isEffort, type Step, totalSeconds } from '../../engine/steps';
 import { getExercise } from '../../exercises/registry';
 import { Slideshow } from '../../figure/Slideshow';
 import { localize, type Messages, messages } from '../../i18n';
 import { formatClock, toMinutes } from '../../i18n/format';
+import { markPlayed } from '../../storage/programs';
 import { settings, updateSettings } from '../../storage/settings';
 import { launchConfetti } from '../../ui/confetti';
-import { today } from '../program/Overview';
+import { sessionSteps } from '../program/session';
 import { Ring } from './Ring';
 import './player.css';
 
@@ -34,10 +34,7 @@ function isTyping(target: EventTarget | null) {
 export function PlayerPage({ payload, program }: { payload: string; program: Program }) {
   const m = messages.value;
   const exerciseOf = (item: number) => getExercise(program.items[item]?.exercise ?? '');
-  const steps = useMemo(
-    () => buildSteps(program, activeStage(program, today()), (id) => !!getExercise(id)),
-    [program],
-  );
+  const steps = useMemo(() => sessionSteps(program), [program]);
   const [announcement, setAnnouncement] = useState('');
   const [bravo, setBravo] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -89,6 +86,14 @@ export function PlayerPage({ payload, program }: { payload: string; program: Pro
     if (running) void keepScreenOn();
     else releaseScreen();
   }, [running]);
+
+  // The first start saves the program in "My programs" and dates the session.
+  const played = useRef(false);
+  useEffect(() => {
+    if (!running || played.current) return;
+    played.current = true;
+    markPlayed(program);
+  }, [running, program]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {

@@ -7,6 +7,8 @@
   --panel: light-dark(#f4f1ee, #1f1d1b);
   --line: light-dark(#dcd6d0, #3a3633);
   --red: light-dark(#c42f22, #ff6b5b);
+  /* Text on --red: white on the dark red, near black on the light red (contrast >= 4.5:1). */
+  --on-red: light-dark(#ffffff, #1d1b1a);
   --band: light-dark(#4f6f8c, #9db2c6);
   --limb: var(--ink);
   --limbf: light-dark(#b9b2ab, #5f5a55);
@@ -125,14 +127,20 @@ button {
   padding: 0 22px;
   border-radius: 10px;
   border: 1px solid var(--line);
+  background: var(--bg);
   text-decoration: none;
   font-weight: 600;
+}
+
+.button.with-icon {
+  gap: 8px;
+  padding-left: 18px;
 }
 
 .button.primary {
   background: var(--red);
   border-color: var(--red);
-  color: #fff;
+  color: var(--on-red);
 }
 
 .seg {
@@ -189,6 +197,12 @@ button {
   font: 700 26px / 1 var(--font-display);
   color: var(--red);
   text-decoration: none;
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
 }
 
 .site-header nav a {
@@ -299,7 +313,7 @@ button {
 .chip[aria-pressed="true"] {
   background: var(--red);
   border-color: var(--red);
-  color: #fff;
+  color: var(--on-red);
 }
 
 .library-count {
@@ -363,6 +377,7 @@ button {
   --limbf: #77716b;
   --line: #3d3936;
   --red: #ff5a48;
+  --on-red: #1d1b1a;
   --band: #9db2c6;
   background: #262321;
   color: #f3efeb;
@@ -578,4 +593,195 @@ button {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button.danger {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--on-red);
+}
+
+.overview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+/* ---------- Form fields ---------- */
+
+.field {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field > span,
+.field > legend {
+  color: var(--mute);
+  padding: 0;
+  margin-bottom: 4px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px / 1.4 var(--font-body);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 15px;
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--red);
+}
+
+/* ---------- Dialogs and toast ---------- */
+
+.modal {
+  border: 0;
+  border-radius: 16px;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+}
+
+.modal::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+.modal-box {
+  padding: 20px;
+}
+
+.modal-box h2 {
+  font-size: 28px;
+  margin: 0 0 12px;
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: -20px;
+  margin: -20px -20px 12px;
+  padding: 16px 20px 8px;
+  background: var(--bg);
+  z-index: 1;
+}
+
+.modal-head h2 {
+  margin: 0;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 0;
+}
+
+.qr {
+  display: block;
+  width: min(100%, 320px);
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+  z-index: 20;
+  transition: opacity 0.2s;
+}
+
+.toast:empty {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Saved programs ---------- */
+
+.saved-list {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+}
+
+.saved {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.saved h2 {
+  font-size: 26px;
+  margin: 0 0 4px;
+}
+
+.saved h2 a {
+  text-decoration: none;
+}
+
+.saved h2 a:hover {
+  text-decoration: underline;
+}
+
+.saved p {
+  margin: 0;
+}
+
+.saved-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
