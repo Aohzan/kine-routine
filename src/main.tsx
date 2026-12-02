@@ -11,6 +11,7 @@ import { listenToHash } from './router';
 import { persistSessions } from './storage/history';
 import { persistPrograms } from './storage/programs';
 import { persistSettings, settings } from './storage/settings';
+import { listenToInstall } from './ui/install';
 
 effect(() => {
   const root = document.documentElement;
@@ -23,6 +24,7 @@ persistSettings();
 persistPrograms();
 persistSessions();
 listenToHash();
+listenToInstall();
 
 const root = document.getElementById('app');
 if (root) render(<App />, root);

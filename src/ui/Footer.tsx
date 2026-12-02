@@ -1,4 +1,6 @@
 import { messages } from '../i18n';
+import { route } from '../router';
+import { InstallLink } from './InstallLink';
 
 export function Footer() {
   const m = messages.value;
@@ -14,6 +16,12 @@ export function Footer() {
         · <a href="https://github.com/Aohzan/kine-routine">{m.footer.source}</a> ·{' '}
         {m.footer.version(__APP_VERSION__)}
       </p>
+      {/* The home page already offers it among its actions. */}
+      {route.value.length > 0 && (
+        <p>
+          <InstallLink />
+        </p>
+      )}
     </footer>
   );
 }
