@@ -16,7 +16,8 @@ export const fr = {
     intro:
       'Composez un programme, partagez-le par lien ou QR code, puis suivez-le avec un minuteur qui annonce chaque étape.',
     browse: 'Voir les exercices',
-    soon: 'Le constructeur de programme et le minuteur arrivent bientôt.',
+    example: 'Essayer un programme exemple',
+    soon: 'Le constructeur de programme arrive bientôt.',
   },
   library: {
     title: 'Exercices',
@@ -86,6 +87,78 @@ export const fr = {
     selfPaced: 'à votre rythme',
     tempo: (up: number, top: number, down: number, bottom: number) =>
       `rythme ${up}-${top}-${down}-${bottom} s`,
+  },
+  program: {
+    loading: 'Ouverture du programme…',
+    start: 'Démarrer la séance',
+    duration: (minutes: number) => `≈ ${minutes} min`,
+    exercises: (n: number) => (n <= 1 ? `${n} exercice` : `${n} exercices`),
+    notes: 'Consignes',
+    unknown: (id: string) => `Exercice indisponible (${id}) : il sera sauté.`,
+    errors: {
+      corruptTitle: 'Lien illisible',
+      corrupt:
+        'Ce lien est incomplet ou abîmé, souvent parce qu’une messagerie l’a coupé. Recopiez-le en entier.',
+      newerTitle: 'Version plus récente',
+      newer:
+        'Ce lien a été créé par une version plus récente de l’application. Rechargez la page pour la mettre à jour.',
+      reload: 'Recharger',
+      invalidTitle: 'Programme invalide',
+      invalid: 'Ce lien contient des valeurs hors limites.',
+      details: 'Détails',
+    },
+  },
+  player: {
+    back: 'Programme',
+    start: 'Démarrer',
+    pause: 'Pause',
+    resume: 'Reprendre',
+    prev: 'Étape précédente',
+    next: 'Étape suivante',
+    restart: 'Recommencer',
+    done: 'Fait',
+    beeps: 'Bips',
+    voice: 'Voix',
+    phases: {
+      setup: 'Mettez-vous en place',
+      switch: 'Changez de côté',
+      rest: 'Repos',
+      hold: 'Tenez',
+      reps: 'Répétitions',
+      manual: 'À votre rythme',
+      finished: 'Séance terminée',
+    },
+    side: { left: 'Côté gauche', right: 'Côté droit' },
+    sideShort: { left: 'G', right: 'D' },
+    set: (n: number, total: number) => `Série ${n} sur ${total}`,
+    sideSet: (side: string, n: number, total: number) => `${side} · ${n} sur ${total}`,
+    reps: (n: number) => `${n} répétitions`,
+    manualHint: 'Appuyez sur Fait à la fin de la série.',
+    upNext: (what: string) => `Ensuite : ${what}`,
+    last: 'Dernière série',
+    remaining: (time: string) => `Reste ${time}`,
+    sets: 'Séries de cet exercice',
+    exercises: 'Exercices du programme',
+  },
+  voice: {
+    setup: (name: string, side: 'left' | 'right' | null) =>
+      side
+        ? `${name}. Mettez-vous en place, côté ${side === 'left' ? 'gauche' : 'droit'}.`
+        : `${name}. Mettez-vous en place.`,
+    switch: (side: 'left' | 'right' | null) =>
+      `Changez de côté${side ? `, côté ${side === 'left' ? 'gauche' : 'droit'}` : ''}.`,
+    rest: 'Repos.',
+    hold: 'Tenez.',
+    reps: (n: number) => `${n} répétitions, en rythme.`,
+    manual: (n: number) => `${n} répétitions, à votre rythme.`,
+    finish: 'Séance terminée. Bravo !',
+  },
+  finish: {
+    title: 'Bravo !',
+    summary: (exercises: number, sets: number, minutes: number) =>
+      `${exercises} ${exercises <= 1 ? 'exercice' : 'exercices'}, ${sets} séries, environ ${minutes} minutes.`,
+    close: 'Fermer',
+    back: 'Retour au programme',
   },
   disclaimer:
     "Cette application ne remplace pas l'avis d'un professionnel de santé. Suivez le programme de votre kiné et arrêtez un exercice qui fait mal.",

@@ -410,10 +410,13 @@ https://aohzan.github.io/kine-routine/#/p/1.<base64url(deflate-raw(JSON tuples))
   tuples est couverte par le numéro de version.
 
 ```text
-[title, notes?, lang?, items, stages?, schedule?]
-item = [exerciseId, effort, sets, rest, setup, switchSide, sides?, note?, stageOverrides?]
-effort = [ "h", seconds ] | [ "r", reps, up, top, down, bottom ] | [ "r", reps ]
-sides  = [ "a"|"s", first, extraSide?, extraSets? ] | [ "1", side ]
+[title, items, notes?, lang?, stages?, schedule?]
+item     = [exerciseId, effort, sets, rest, setup, switchSide, sides?, note?, overrides?]
+effort   = ["h", seconds] | ["r", reps, up, top, down, bottom] | ["r", reps]
+sides    = ["a"|"s", first, extraSide?, extraSets?] | ["1", side]
+override = null | [seconds?, reps?, sets?]          (un par palier)
+stage    = [jour | "AAAA-MM-JJ", label?]
+schedule = [masque des jours (bit 0 = dimanche), "HH:MM"?]
 ```
 
 - `deflate-raw` via `CompressionStream` (natif), puis base64url sans padding.

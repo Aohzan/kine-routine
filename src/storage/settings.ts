@@ -4,10 +4,12 @@ import type { Locale } from '../domain/types';
 export interface Settings {
   readonly locale: Locale | 'auto';
   readonly theme: 'auto' | 'light' | 'dark';
+  readonly beeps: boolean;
+  readonly voice: boolean;
 }
 
 const KEY = 'kine-routine:v1:settings';
-const DEFAULTS: Settings = { locale: 'auto', theme: 'auto' };
+const DEFAULTS: Settings = { locale: 'auto', theme: 'auto', beeps: true, voice: true };
 
 function load(): Settings {
   try {
@@ -15,6 +17,8 @@ function load(): Settings {
     return {
       locale: raw.locale === 'fr' || raw.locale === 'en' ? raw.locale : DEFAULTS.locale,
       theme: raw.theme === 'light' || raw.theme === 'dark' ? raw.theme : DEFAULTS.theme,
+      beeps: typeof raw.beeps === 'boolean' ? raw.beeps : DEFAULTS.beeps,
+      voice: typeof raw.voice === 'boolean' ? raw.voice : DEFAULTS.voice,
     };
   } catch {
     // Storage blocked (private mode) or corrupted: use the defaults.
