@@ -3,24 +3,44 @@
 Build a physiotherapy exercise program, share it by link or QR code, and follow
 it with a guided timer: beeps, voice, animated figures, the screen kept awake.
 
+> 🇫🇷 Composez un programme d’exercices de kiné, partagez-le par lien ou QR
+> code, et suivez-le avec un minuteur guidé : bips, voix, schémas animés, écran
+> maintenu allumé. L’application est en français et en anglais.
+
 **<https://aohzan.github.io/kine-routine/>**
 
-Work in progress: the app is being built, see [PLAN.md](PLAN.md) (in French).
+| Program | Session | History | Exercises |
+| :-: | :-: | :-: | :-: |
+| <img src="docs/screenshots/program.webp" alt="Program overview" width="180"> | <img src="docs/screenshots/session.webp" alt="Guided session" width="180"> | <img src="docs/screenshots/history.webp" alt="History chart" width="180"> | <img src="docs/screenshots/exercises.webp" alt="Exercise library" width="180"> |
 
 > [!IMPORTANT]
 > kine-routine does not replace a health professional. Follow the program your
 > physiotherapist gave you, and stop an exercise that causes pain.
+>
+> kine-routine ne remplace pas l’avis d’un professionnel de santé. Suivez le
+> programme de votre kiné et arrêtez un exercice qui fait mal.
 
 ## Features
 
-- Exercise library with tags (body area, type, position, equipment), in French
-  and English.
-- Program builder: holds or repetitions with a rhythm, sets, sides, rest.
-- Guided timer with beeps, voice and animated figures.
-- Sharing by link, native share sheet or QR code.
-- Local history with pain and difficulty ratings, JSON export.
-- Installable and usable offline (PWA), printable program sheet, calendar
-  reminder (`.ics`).
+- Exercise library with tags (body area, type, position, equipment) and
+  illustrated sheets, in French and English.
+- Program builder: holds or repetitions, sets, sides (alternate, one after the
+  other, a single side), setup and rest times, notes, drag to reorder.
+- Guided timer with beeps, voice and figures, the screen kept awake; keyboard
+  shortcuts on a computer.
+- Sharing by link, native share sheet or QR code; programs saved on the device
+  once played.
+- Session history with pain and difficulty ratings, streak and chart, JSON
+  export and import.
+- Installable on the home screen of a phone or tablet.
+
+## Roadmap
+
+1. Repetitions with a rhythm: phase beeps, spoken count, animated figures.
+2. Stages: settings that change after a number of days or on a date.
+3. Printable program sheet and calendar reminder (`.ics`).
+4. Offline use (service worker) with an update notice.
+5. More exercises, reviewed by a physiotherapist, and ready-made programs.
 
 ## Privacy
 

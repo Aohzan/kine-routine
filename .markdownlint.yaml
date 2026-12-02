@@ -1,3 +1,6 @@
 ---
 # Long lines are fine in prose.
 MD013: false
+# Screenshots side by side in the README need a width.
+MD033:
+  allowed_elements: [img]
