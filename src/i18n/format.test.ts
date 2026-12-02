@@ -37,3 +37,13 @@ describe('describeSettings', () => {
     expect(describeSettings(free, fr)).toBe('1 série × 5 répétitions · à votre rythme');
   });
 });
+
+describe('formatClock', () => {
+  it('formats minutes and seconds', async () => {
+    const { formatClock, toMinutes } = await import('./format');
+    expect(formatClock(0)).toBe('0:00');
+    expect(formatClock(125.4)).toBe('2:05');
+    expect(toMinutes(1030)).toBe(17);
+    expect(toMinutes(10)).toBe(1);
+  });
+});

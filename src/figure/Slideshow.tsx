@@ -10,10 +10,12 @@ export interface SlideshowProps {
   views: readonly View[];
   /** Exercise name, for the accessible label. */
   name: string;
+  /** Progress of the movement of animated views, 0 = start pose, 1 = end pose. */
+  progress?: number;
 }
 
 /** Views of an exercise, crossfading every few seconds; a click on a dot stops the rotation. */
-export function Slideshow({ views, name }: SlideshowProps) {
+export function Slideshow({ views, name, progress = 1 }: SlideshowProps) {
   const m = messages.value;
   const reducedMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
@@ -39,7 +41,12 @@ export function Slideshow({ views, name }: SlideshowProps) {
     <div class="slideshow">
       <div class="slides" role="img" aria-label={`${name}, ${viewLabel}`}>
         {views.map((view, i) => (
-          <Figure key={view.kind + String(i)} view={view} class={i === index ? 'on' : ''} />
+          <Figure
+            key={view.kind + String(i)}
+            view={view}
+            progress={progress}
+            class={i === index ? 'on' : ''}
+          />
         ))}
       </div>
       <div class="slides-caption">

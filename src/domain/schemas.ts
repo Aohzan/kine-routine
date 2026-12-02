@@ -1,6 +1,6 @@
 import * as v from 'valibot';
 import { TAGS } from './tags';
-import type { Exercise, ItemSettings } from './types';
+import type { Exercise, ItemSettings, Program } from './types';
 
 /** Bounds shared by the exercise defaults and, later, the decoded links. */
 export const LIMITS = {
@@ -9,6 +9,12 @@ export const LIMITS = {
   sets: { min: 1, max: 20 },
   pause: { min: 0, max: 300 },
   tempoPhase: { min: 0, max: 30 },
+  title: 80,
+  notes: 500,
+  itemNote: 200,
+  items: 20,
+  stages: 6,
+  stageLabel: 40,
 } as const;
 
 const int = (min: number, max: number) =>
@@ -127,6 +133,52 @@ export const ExerciseSchema = v.strictObject({
   views: v.pipe(v.array(ViewSchema), v.minLength(1), v.maxLength(4)),
 });
 
+const StageOverrideSchema = v.strictObject({
+  seconds: v.exactOptional(int(LIMITS.seconds.min, LIMITS.seconds.max)),
+  reps: v.exactOptional(int(LIMITS.reps.min, LIMITS.reps.max)),
+  sets: v.exactOptional(int(LIMITS.sets.min, LIMITS.sets.max)),
+});
+
+const ProgramItemSchema = v.strictObject({
+  ...ItemSettingsSchema.entries,
+  exercise: v.pipe(v.string(), v.nonEmpty(), v.maxLength(80)),
+  note: v.exactOptional(v.pipe(v.string(), v.maxLength(LIMITS.itemNote))),
+  stages: v.exactOptional(
+    v.pipe(v.array(v.nullable(StageOverrideSchema)), v.maxLength(LIMITS.stages)),
+  ),
+});
+
+const isoDate = v.pipe(v.string(), v.isoDate());
+
+const StageSchema = v.strictObject({
+  label: v.exactOptional(v.pipe(v.string(), v.maxLength(LIMITS.stageLabel))),
+  start: v.variant('kind', [
+    v.strictObject({ kind: v.literal('day'), day: int(1, 3650) }),
+    v.strictObject({ kind: v.literal('date'), date: isoDate }),
+  ]),
+});
+
+export const ProgramSchema = v.pipe(
+  v.strictObject({
+    title: v.pipe(v.string(), v.trim(), v.nonEmpty(), v.maxLength(LIMITS.title)),
+    notes: v.exactOptional(v.pipe(v.string(), v.maxLength(LIMITS.notes))),
+    lang: v.exactOptional(v.picklist(['fr', 'en'])),
+    items: v.pipe(v.array(ProgramItemSchema), v.minLength(1), v.maxLength(LIMITS.items)),
+    stages: v.exactOptional(v.pipe(v.array(StageSchema), v.maxLength(LIMITS.stages))),
+    schedule: v.exactOptional(
+      v.strictObject({
+        days: v.pipe(v.array(v.picklist([0, 1, 2, 3, 4, 5, 6])), v.minLength(1)),
+        time: v.exactOptional(v.pipe(v.string(), v.isoTime())),
+      }),
+    ),
+  }),
+  v.check(
+    (program) =>
+      program.items.every((item) => (item.stages?.length ?? 0) <= (program.stages?.length ?? 0)),
+    'An item has overrides for a stage that does not exist.',
+  ),
+);
+
 // Compile-time check: what the schemas accept is a valid domain value.
 type Assignable<T extends U, U> = T;
 export type ExerciseSchemaMatchesType = Assignable<v.InferOutput<typeof ExerciseSchema>, Exercise>;
@@ -134,3 +186,4 @@ export type ItemSettingsSchemaMatchesType = Assignable<
   v.InferOutput<typeof ItemSettingsSchema>,
   ItemSettings
 >;
+export type ProgramSchemaMatchesType = Assignable<v.InferOutput<typeof ProgramSchema>, Program>;
