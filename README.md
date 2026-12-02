@@ -59,6 +59,7 @@ mise run install   # npm dependencies and git hooks
 mise run dev       # Vite dev server
 mise run lint      # every linter, through prek
 mise run test      # Vitest
+mise run e2e       # Playwright, in its official container image
 mise run build     # type-check and build in dist/
 ```
 

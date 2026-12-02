@@ -22,6 +22,7 @@ The roadmap is in the [README](README.md).
 | `src/ui/` | Shell: header (icon navigation), footer (language and theme preferences, install link), icons, toast, confetti |
 | `src/test/programs.ts` | Reference programs of the tests, including the prototype session (56 steps, 1030 s) |
 | `src/storage/` | `localStorage` with an in-memory fallback and cross-tab sync (`local.ts`): settings, saved programs (`programs.ts`, saved at the first session), sessions (`history.ts`), JSON export and import (`backup.ts`) |
+| `e2e/*.e2e.ts`, `playwright.config.ts`, `compose.yaml` | Playwright tests on the built site (Chromium and WebKit phones), run in the official Playwright image at the version of `@playwright/test` |
 | `index.html`, `vite.config.ts` | Entry page (with the CSP), base path `/kine-routine/` |
 | `public/` | Favicon, web app manifest, icons (PNG rendered by `scripts/icons.sh`) |
 | `docs/screenshots/` | README screenshots: phone (390 × 844 at 2×), English, WebP |
@@ -66,6 +67,9 @@ Tools come from `mise.toml` (no version younger than 7 days).
 - `mise run install`, then `mise run dev`.
 - `mise run lint`: prek hooks (Biome, tsc, Vitest, codespell, yamllint,
   markdownlint, zizmor). `mise run test`: Vitest. `mise run build`: `dist/`.
+- `mise run e2e`: Playwright through `docker-compose` (Podman with
+  `DOCKER_HOST` works). A layout rule that matters on phones (the player fits
+  the screen) gets a test there.
 
 ## Releases and deployment
 
