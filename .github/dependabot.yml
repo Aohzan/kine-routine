@@ -1,0 +1,28 @@
+---
+# https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: ci
+
+  # Runtime dependencies ship in the site: a fix releases and deploys it.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: fix
+      prefix-development: build
+    ignore:
+      # Major 10 needs conventional-changelog-writer 9, which
+      # @semantic-release/release-notes-generator does not use yet.
+      - dependency-name: conventional-changelog-conventionalcommits
+        update-types: [version-update:semver-major]
