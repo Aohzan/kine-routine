@@ -9,12 +9,19 @@ program, share it by link or QR code, follow it with a guided timer. No server.
 
 | Path | Content |
 | --- | --- |
-| `src/main.tsx`, `src/app.tsx` | Bootstrap and root component |
+| `src/main.tsx`, `src/app.tsx`, `src/router.ts` | Bootstrap, routes of the fragment (`#/exercises/<id>`) |
+| `src/domain/` | Types, tag values, Valibot schemas (with a compile-time check against the types) |
+| `src/exercises/<id>.ts` | One exercise per file, loaded by `registry.ts` with `import.meta.glob`; `_template.ts` is the model |
+| `src/exercises/validate.ts` | Checks beyond the types (file name, interpolable poses, viewBox); `registry.test.ts` runs it in the build |
+| `src/figure/` | SVG figures: geometry, `Figure`, `Slideshow` |
+| `src/i18n/` | `fr.ts` (reference), `en.ts` (same keys, checked by tsc), `format.ts` |
+| `src/features/` | Pages: home, library and exercise sheet, pose workshop (`#/dev/poses`, dev server only) |
+| `src/storage/settings.ts` | Language and theme, in `localStorage` |
 | `index.html`, `vite.config.ts` | Entry page (with the CSP), base path `/kine-routine/` |
 | `scripts/release.sh` | Writes the released version in `package.json` |
 
-The target layout (`src/exercises/`, `src/engine/`, `src/codec/`…) is in
-section 1 of `PLAN.md`: add a row here when a directory lands.
+The remaining layout (`src/engine/`, `src/codec/`…) is in section 1 of
+`PLAN.md`: add a row here when a directory lands.
 
 ## Conventions
 
@@ -31,6 +38,9 @@ section 1 of `PLAN.md`: add a row here when a directory lands.
   text, never as HTML.
 - No resource loaded from another origin at runtime (fonts are self-hosted): the
   app must work offline and leak nothing.
+- `npm run build` runs `vitest run src/exercises` before `vite build`: an
+  invalid exercise fails the build. Adding an exercise is described in
+  `CONTRIBUTING.md`.
 - Licenses: code under MIT (`LICENSE`), exercise texts and figures under
   CC BY-NC-SA 4.0 (`LICENSE-CONTENT.md`).
 - `.npmrc` sets `ignore-scripts=true`: a dependency that needs an install script

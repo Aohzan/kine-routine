@@ -1,0 +1,101 @@
+import type { Messages } from './index';
+
+export const en: Messages = {
+  app: {
+    tagline: 'Physiotherapy routines with a guided timer',
+  },
+  nav: {
+    skip: 'Skip to content',
+    home: 'Home',
+    exercises: 'Exercises',
+    language: 'Language',
+    theme: 'Theme',
+    themes: { auto: 'Theme: system', light: 'Theme: light', dark: 'Theme: dark' },
+  },
+  home: {
+    title: 'Your physiotherapy exercises, guided step by step',
+    intro:
+      'Build a program, share it by link or QR code, then follow it with a timer that announces every step.',
+    browse: 'Browse the exercises',
+    soon: 'The program builder and the timer are coming soon.',
+  },
+  library: {
+    title: 'Exercises',
+    search: 'Search',
+    searchPlaceholder: 'Name, area, equipment…',
+    filters: 'Filters',
+    clear: 'Clear filters',
+    count: (n) => (n === 1 ? `${n} exercise` : `${n} exercises`),
+    empty: 'No exercise matches.',
+  },
+  tags: {
+    families: { zone: 'Area', type: 'Type', position: 'Position', equipment: 'Equipment' },
+    zone: {
+      knee: 'Knee',
+      hip: 'Hip',
+      glute: 'Glutes',
+      thigh: 'Thigh',
+      calf: 'Calf',
+      ankle: 'Ankle',
+      back: 'Back',
+      neck: 'Neck',
+      shoulder: 'Shoulder',
+    },
+    type: { stretch: 'Stretch', strength: 'Strength', mobility: 'Mobility' },
+    position: {
+      standing: 'Standing',
+      lying: 'Lying',
+      sitting: 'Sitting',
+      kneeling: 'Kneeling',
+      'side-lying': 'Side-lying',
+    },
+    equipment: {
+      none: 'No equipment',
+      strap: 'Strap',
+      band: 'Band',
+      wall: 'Wall',
+      chair: 'Chair',
+      cushion: 'Cushion',
+    },
+  },
+  figure: {
+    views: { profile: 'Side view', top: 'Top view', front: 'Front view', back: 'Back view' },
+    stretch: 'stretched muscle in red',
+    effort: 'working muscle in red',
+    showView: (label) => `Show: ${label}`,
+    start: 'Start',
+    end: 'End',
+  },
+  exercise: {
+    back: 'All exercises',
+    steps: 'How to',
+    variants: 'Variants',
+    cautions: 'Cautions',
+    defaults: 'Suggested settings',
+    notFound: 'Exercise not found.',
+  },
+  settings: {
+    hold: (s) => `${s} s`,
+    reps: (n) => (n === 1 ? `${n} rep` : `${n} reps`),
+    sets: (n) => (n === 1 ? `${n} set` : `${n} sets`),
+    perSide: 'per side',
+    alternate: 'alternating sides',
+    sequential: 'one side, then the other',
+    single: { left: 'left side only', right: 'right side only' },
+    extra: (n, side) => `+ ${n} ${n === 1 ? 'set' : 'sets'} on the ${side}`,
+    selfPaced: 'at your own pace',
+    tempo: (up, top, down, bottom) => `tempo ${up}-${top}-${down}-${bottom} s`,
+  },
+  disclaimer:
+    'This app does not replace a health professional. Follow the program your physiotherapist gave you, and stop an exercise that causes pain.',
+  footer: {
+    code: 'Code under the MIT license',
+    content: 'Exercises and figures under the CC BY-NC-SA 4.0 license',
+    source: 'Source code',
+    version: (v) => `Version ${v}`,
+  },
+  notFound: {
+    title: 'Page not found',
+    home: 'Back to home',
+  },
+};
