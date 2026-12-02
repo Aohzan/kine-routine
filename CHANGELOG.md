@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/Aohzan/kine-routine/compare/v1.0.0...v1.1.0) (2026-12-02)
+
+### Features
+
+* **exercises:** add a seated twist and five common exercises ([1cfb053](https://github.com/Aohzan/kine-routine/commit/1cfb053ba8114f5b2c9da684a187f6b1f983fc7f))
+* rework the layout for phones ([99077f3](https://github.com/Aohzan/kine-routine/commit/99077f3b87f401c6b3c9028725157f0d56cd02b3))
+
 ## 1.0.0 (2026-12-02)
 
 ### Features
