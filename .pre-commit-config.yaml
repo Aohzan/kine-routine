@@ -1,0 +1,66 @@
+---
+# Run with prek (mise run lint), a drop-in replacement for pre-commit.
+default_stages: [pre-commit]
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: no-commit-to-branch
+        args: [--branch=main]
+
+  - repo: https://github.com/codespell-project/codespell
+    rev: v2.4.3
+    hooks:
+      - id: codespell
+        # PLAN.md is in French; CHANGELOG.md is written by semantic-release.
+        exclude: ^(PLAN\.md|CHANGELOG\.md|package-lock\.json)$
+
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.38.0
+    hooks:
+      - id: yamllint
+
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: v0.24.0
+    hooks:
+      - id: markdownlint-cli2
+
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: v1.32.0
+    hooks:
+      - id: zizmor # GitHub Actions security linter
+
+  - repo: https://github.com/crate-ci/committed
+    rev: v1.1.12
+    hooks:
+      - id: committed
+        stages: [commit-msg]
+
+  - repo: local
+    hooks:
+      - id: biome
+        name: biome
+        entry: node_modules/.bin/biome check --no-errors-on-unmatched --files-ignore-unknown=true
+        language: system
+        types_or: [ts, tsx, javascript, json, css]
+        exclude: ^package-lock\.json$
+      - id: tsc
+        name: tsc
+        entry: node_modules/.bin/tsc --noEmit
+        language: system
+        types_or: [ts, tsx]
+        pass_filenames: false
+      - id: vitest
+        name: vitest
+        entry: node_modules/.bin/vitest run
+        language: system
+        types_or: [ts, tsx]
+        pass_filenames: false

@@ -1,0 +1,15 @@
+---
+extends: default
+
+ignore: |
+  node_modules/
+  dist/
+
+rules:
+  line-length:
+    max: 140
+  truthy:
+    # GitHub Actions uses the "on" key.
+    check-keys: false
+  comments:
+    min-spaces-from-content: 1

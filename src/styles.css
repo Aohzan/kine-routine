@@ -1,0 +1,34 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #141312);
+  --ink: light-dark(#171615, #f1eeeb);
+  --mute: light-dark(#5d5955, #aaa49e);
+  --red: light-dark(#c42f22, #ff6b5b);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px / 1.55 system-ui,
+    sans-serif;
+}
+
+.placeholder {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 15vh 1.5rem;
+}
+
+.placeholder h1 {
+  color: var(--red);
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  line-height: 1;
+  margin: 0 0 1rem;
+}
+
+.version {
+  color: var(--mute);
+  font-size: 0.875rem;
+}

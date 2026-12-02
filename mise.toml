@@ -1,0 +1,36 @@
+[settings]
+# Never install a tool version published less than 7 days ago.
+minimum_release_age = "7d"
+
+[tools]
+prek = "latest"
+node = "lts"
+zizmor = "latest"
+committed = "latest"
+
+[tasks.install]
+description = "Install development dependencies and git hooks"
+run = [
+  "npm ci",
+  "prek install --hook-type pre-commit --hook-type commit-msg",
+]
+
+[tasks.lint]
+description = "Run every linter on the whole repository"
+run = "prek run --all-files"
+
+[tasks.test]
+description = "Run the Vitest suite"
+run = "npm test"
+
+[tasks.dev]
+description = "Start the Vite dev server"
+run = "npm run dev"
+
+[tasks.build]
+description = "Type-check and build the site in dist/"
+run = "npm run build"
+
+[tasks.preview]
+description = "Serve the built site"
+run = "npm run preview"

@@ -1,0 +1,36 @@
+{
+  "name": "kine-routine",
+  "version": "0.0.0-development",
+  "private": true,
+  "description": "Build a physiotherapy exercise program, share it by link or QR code, and follow it with a guided timer.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aohzan/kine-routine.git"
+  },
+  "homepage": "https://aohzan.github.io/kine-routine/",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "biome check ."
+  },
+  "dependencies": {
+    "preact": "^11.2.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@preact/preset-vite": "^2.10.6",
+    "@semantic-release/changelog": "^7.0.0",
+    "@semantic-release/exec": "^7.1.0",
+    "@semantic-release/git": "^11.0.1",
+    "conventional-changelog-conventionalcommits": "^9.3.1",
+    "semantic-release": "^26.0.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.2"
+  }
+}
