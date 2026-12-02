@@ -1,18 +1,21 @@
 import type { Program } from '../../domain/types';
-import { activeStage, effectiveItem } from '../../engine/progression';
-import { buildSteps, totalSeconds } from '../../engine/steps';
+import { effectiveItem } from '../../engine/progression';
+import { totalSeconds } from '../../engine/steps';
 import { getExercise } from '../../exercises/registry';
 import { Figure } from '../../figure/Figure';
 import { localize, messages } from '../../i18n';
 import { describeSettings, toMinutes } from '../../i18n/format';
 import { href } from '../../router';
-
-export const today = () => new Date().toLocaleDateString('en-CA');
+import { findSaved, saveProgram } from '../../storage/programs';
+import { StorageWarning } from '../programs/Programs';
+import { ShareButton } from '../share/ShareButton';
+import { currentStage, sessionSteps } from './session';
 
 export function Overview({ payload, program }: { payload: string; program: Program }) {
   const m = messages.value;
-  const stage = activeStage(program, today());
-  const steps = buildSteps(program, stage, (id) => getExercise(id) !== undefined);
+  const stage = currentStage(program);
+  const steps = sessionSteps(program);
+  const saved = findSaved(program) !== undefined;
 
   return (
     <main id="main" class="page overview">
@@ -27,11 +30,19 @@ export function Overview({ payload, program }: { payload: string; program: Progr
           <p>{program.notes}</p>
         </section>
       )}
-      <p>
+      <p class="overview-actions">
         <a class="button primary big" href={`#/p/${payload}/play`}>
           ▶ {m.program.start}
         </a>
+        <ShareButton payload={payload} title={program.title} />
+        <a class="button" href={`#/edit/${payload}`}>
+          {m.programs.edit}
+        </a>
+        <button type="button" class="button" disabled={saved} onClick={() => saveProgram(program)}>
+          {saved ? `✓ ${m.programs.saved}` : m.programs.save}
+        </button>
       </p>
+      <StorageWarning />
       <ol class="program-items">
         {program.items.map((item, index) => {
           const exercise = getExercise(item.exercise);

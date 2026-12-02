@@ -23,9 +23,17 @@ export const route = signal<string[]>(
   typeof location === 'undefined' ? [] : parseHash(location.hash),
 );
 
+/**
+ * Counts the fragment changes. A page that rewrites its own fragment with
+ * history.replaceState (the builder) is keyed on it, so that following a link
+ * to the same route still gives a fresh page.
+ */
+export const navigation = signal(0);
+
 /** Follows fragment changes (links, back and forward buttons). */
 export function listenToHash() {
   const update = () => {
+    navigation.value += 1;
     route.value = parseHash(location.hash);
     window.scrollTo(0, 0);
   };

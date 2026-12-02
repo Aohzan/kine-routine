@@ -9,7 +9,7 @@ import { Overview } from './Overview';
 /** Decoded links, so that going from the overview to the player does not decode again. */
 const cache = new Map<string, DecodeResult>();
 
-function LinkError({ result }: { result: Exclude<DecodeResult, { ok: true }> }) {
+export function LinkError({ result }: { result: Exclude<DecodeResult, { ok: true }> }) {
   const m = messages.value.program.errors;
   const [title, text] =
     result.reason === 'newer'
@@ -41,8 +41,8 @@ function LinkError({ result }: { result: Exclude<DecodeResult, { ok: true }> }) 
   );
 }
 
-/** #/p/<payload> (overview) and #/p/<payload>/play (player). */
-export function ProgramRoute({ payload, view }: { payload: string; view: string | undefined }) {
+/** Program of a link payload, decoded once per payload; undefined while decoding. */
+export function useDecodedProgram(payload: string): DecodeResult | undefined {
   const [result, setResult] = useState<DecodeResult | undefined>(() => cache.get(payload));
 
   useEffect(() => {
@@ -62,13 +62,21 @@ export function ProgramRoute({ payload, view }: { payload: string; view: string 
     };
   }, [payload]);
 
-  if (!result) {
-    return (
-      <main id="main" class="page">
-        <p aria-live="polite">{messages.value.program.loading}</p>
-      </main>
-    );
-  }
+  return result;
+}
+
+export function Loading() {
+  return (
+    <main id="main" class="page">
+      <p aria-live="polite">{messages.value.program.loading}</p>
+    </main>
+  );
+}
+
+/** #/p/<payload> (overview) and #/p/<payload>/play (player). */
+export function ProgramRoute({ payload, view }: { payload: string; view: string | undefined }) {
+  const result = useDecodedProgram(payload);
+  if (!result) return <Loading />;
   if (!result.ok) return <LinkError result={result} />;
   if (view === undefined) return <Overview payload={payload} program={result.program} />;
   if (view === 'play') return <PlayerPage payload={payload} program={result.program} />;
