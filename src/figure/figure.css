@@ -1,0 +1,57 @@
+/* Colours come from the container: --limb (near side), --limbf (far side),
+   --red (muscles), --line (floor, walls) and --fbg (background behind the figure). */
+.figure {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+}
+
+.figure .fig-near {
+  stroke: var(--limb);
+}
+.figure .fig-far {
+  stroke: var(--limbf);
+}
+.figure .fig-halo {
+  stroke: var(--fbg);
+  fill: none;
+}
+.figure circle.fig-halo {
+  fill: var(--fbg);
+}
+.figure .fig-joint {
+  fill: var(--fbg);
+}
+.figure .fig-strap {
+  stroke: var(--limbf);
+}
+.figure .fig-band {
+  stroke: var(--band);
+}
+.figure .fig-ground {
+  stroke: var(--line);
+}
+.figure .fig-prop {
+  fill: var(--line);
+}
+.figure .fig-torso-block {
+  fill: var(--limbf);
+}
+.figure .fig-muscle {
+  stroke: var(--red);
+}
+.figure .fig-dot {
+  fill: var(--red);
+  opacity: 0.8;
+}
+.figure .fig-foot,
+.figure .fig-head {
+  fill: var(--limb);
+}
+.figure .fig-arrow {
+  stroke: var(--red);
+}
+.figure .fig-arrow-head {
+  fill: var(--red);
+}

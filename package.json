@@ -12,14 +12,18 @@
   "homepage": "https://aohzan.github.io/kine-routine/",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vitest run src/exercises && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check": "biome check ."
   },
   "dependencies": {
-    "preact": "^11.2.0"
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@preact/signals": "^2.11.4",
+    "preact": "^11.2.0",
+    "valibot": "^1.5.0"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
