@@ -4,7 +4,5 @@ ignores:
   - dist/**
   # Written by semantic-release.
   - CHANGELOG.md
-  # Working document in French.
-  - PLAN.md
   # Holds only the @AGENTS.md import.
   - CLAUDE.md
