@@ -9,6 +9,9 @@
   --red: light-dark(#c42f22, #ff6b5b);
   /* Text on --red: white on the dark red, near black on the light red (contrast >= 4.5:1). */
   --on-red: light-dark(#ffffff, #1d1b1a);
+  /* Chart series, checked with the dataviz palette validator (light and dark). */
+  --chart-pain: light-dark(#c42f22, #f0705f);
+  --chart-difficulty: light-dark(#2f6fb3, #5fa0dc);
   --band: light-dark(#4f6f8c, #9db2c6);
   --limb: var(--ink);
   --limbf: light-dark(#b9b2ab, #5f5a55);
