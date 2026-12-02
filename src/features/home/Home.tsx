@@ -2,6 +2,7 @@ import { useMemo } from 'preact/hooks';
 import { locale, messages } from '../../i18n';
 import { href } from '../../router';
 import { byRecency, savedPrograms } from '../../storage/programs';
+import { InstallLink } from '../../ui/InstallLink';
 import { SavedRow } from '../programs/Programs';
 import { usePayload } from '../share/share';
 import { sampleProgram } from './example';
@@ -30,6 +31,7 @@ export function Home() {
         <a class="button" href={href('exercises')}>
           {m.home.browse}
         </a>
+        <InstallLink class="button" />
       </p>
       {recent.length > 0 && (
         <section>
