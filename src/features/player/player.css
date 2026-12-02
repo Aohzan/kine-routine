@@ -17,36 +17,46 @@
 
 .player-bar {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 4px 16px;
-  max-width: 1180px;
-  margin: 0 auto 10px;
+  gap: 4px 12px;
   font-size: 15px;
 }
 
 .player-bar a {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   min-height: 44px;
+  min-width: 44px;
+  flex: none;
 }
 
 .player-title {
   font: 700 22px / 1.1 var(--font-display);
   flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .player-left {
   color: var(--mute);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.player-bar .icon-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: #f3efeb;
+  border-color: #4a4542;
 }
 
 .item-tabs {
   display: flex;
   gap: 6px;
   overflow-x: auto;
-  max-width: 1180px;
-  margin: 0 auto 14px;
   scrollbar-width: thin;
 }
 
@@ -82,28 +92,110 @@
   background: var(--red);
 }
 
-/* Phone: timer, figure, instructions. Computer: figure and instructions left, timer right. */
-.player-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "timer" "stage" "howto";
-  gap: 18px;
-  max-width: 1180px;
-  margin: 0 auto;
+/* Phones only: the exercise between arrows, over the progress of the session. */
+.exercise-nav {
+  display: none;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 2px 4px;
 }
 
-@media (min-width: 761px) {
-  .player-grid {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    grid-template-areas: "stage timer" "howto timer";
-    gap: clamp(16px, 3vw, 36px);
-    align-items: start;
-  }
+.exercise-nav .icon-button {
+  display: grid;
+  place-items: center;
+  border-color: transparent;
+  color: #f3efeb;
+}
 
-  .player-timer {
-    position: sticky;
-    top: 12px;
-  }
+.exercise-nav .icon-button:disabled {
+  opacity: 0.3;
+}
+
+.exercise-name {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: #f3efeb;
+  font: 700 21px / 1.1 var(--font-display);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.exercise-name .count {
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+
+.session-progress {
+  grid-column: 1 / -1;
+  height: 4px;
+  border-radius: 2px;
+  background: #3d3936;
+  overflow: hidden;
+}
+
+.session-progress i {
+  display: block;
+  height: 100%;
+  background: var(--red);
+}
+
+/* Charcoal in both themes, like the player. */
+.exercise-list {
+  --bg: #1d1b1a;
+  --ink: #f3efeb;
+  --line: #4a4542;
+}
+
+.exercise-list ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.exercise-list li button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #2c2826;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: left;
+}
+
+.exercise-list li button.done {
+  color: #a39c95;
+}
+
+.exercise-list li button[aria-current] {
+  background: #f3efeb;
+  border-color: #f3efeb;
+  color: #1d1b1a;
+}
+
+.exercise-list .mark {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 2px solid currentColor;
+  font-size: 13px;
+}
+
+.exercise-list .icon-button {
+  display: grid;
+  place-items: center;
+  color: var(--ink);
 }
 
 .player-timer {
@@ -120,6 +212,158 @@
 
 .player-howto {
   grid-area: howto;
+}
+
+/*
+ * Computer: figure and instructions left, timer right and sticky. The wrappers
+ * melt into one grid.
+ */
+@media (min-width: 761px) {
+  .player {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-areas: "bar bar" "tabs tabs" "stage timer" "howto timer";
+    gap: 14px clamp(16px, 3vw, 36px);
+    align-items: start;
+    align-content: start;
+    padding-inline: max(4vw, 12px, (100% - 1180px) / 2);
+  }
+
+  .player-live,
+  .player-grid {
+    display: contents;
+  }
+
+  .player-bar {
+    grid-area: bar;
+  }
+
+  .item-tabs {
+    grid-area: tabs;
+  }
+
+  .player-timer {
+    position: sticky;
+    top: 12px;
+  }
+
+  .player .ring {
+    width: min(100%, 300px, 50dvh);
+  }
+}
+
+/*
+ * Phone: bar, tabs, timer and figure fill the screen, without the site header;
+ * the figure takes the height left. The instructions come below.
+ */
+@media (max-width: 760px) {
+  .site-header.in-player {
+    display: none;
+  }
+
+  .player {
+    padding-top: 0;
+  }
+
+  .player-live {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: max(100dvh, 520px);
+    padding: 8px 0 12px;
+  }
+
+  .player-bar {
+    gap: 8px;
+  }
+
+  .player-title {
+    font-size: 19px;
+  }
+
+  .item-tabs {
+    display: none;
+  }
+
+  .exercise-nav {
+    display: grid;
+  }
+
+  .player-grid {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .player-timer {
+    gap: 8px;
+  }
+
+  .player .ring {
+    width: min(64vw, 30dvh, 260px);
+  }
+
+  .player-stage {
+    flex: 1;
+    min-height: 110px;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 12px 4px;
+  }
+
+  .player-stage .slideshow {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .player-stage .slides {
+    flex: 1;
+    min-height: 0;
+    aspect-ratio: auto;
+    max-height: none;
+  }
+
+  .player-stage .slides-dots button {
+    height: 28px;
+  }
+
+  .player-howto {
+    margin-top: 12px;
+  }
+}
+
+/* Short phones (iPhone SE with the browser bars): smaller ring, no figure caption. */
+@media (max-width: 760px) and (max-height: 680px) {
+  .player-live,
+  .player-grid {
+    gap: 6px;
+  }
+
+  .player .ring {
+    width: min(64vw, 26dvh);
+  }
+
+  .player-timer {
+    gap: 4px;
+  }
+
+  .controls .go {
+    min-height: 52px;
+  }
+
+  .player-stage .slides-caption {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .player-bar .button-label {
+    display: none;
+  }
 }
 
 .player-howto h2 {
@@ -150,6 +394,8 @@
   position: relative;
   width: min(100%, 300px);
   aspect-ratio: 1;
+  /* Texts scale with the ring and stay inside it. */
+  container-type: inline-size;
 }
 
 .ring svg {
@@ -184,12 +430,18 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 0 12%;
+  padding: 0 15%;
+}
+
+.ring-inner > * {
+  max-width: 100%;
+  text-wrap: balance;
 }
 
 .ring .phase {
   font-weight: 600;
-  font-size: 17px;
+  font-size: clamp(13px, 6.2cqi, 18px);
+  line-height: 1.15;
   color: var(--mute);
 }
 
@@ -198,31 +450,59 @@
 }
 
 .ring .big {
-  font: 700 clamp(72px, 14vw, 120px) / 0.9 var(--font-display);
+  font: 700 clamp(56px, 38cqi, 120px) / 0.9 var(--font-display);
   font-variant-numeric: tabular-nums;
 }
 
 .ring .who {
   font-weight: 600;
-  font-size: 17px;
+  font-size: clamp(13px, 6.2cqi, 17px);
+  line-height: 1.2;
 }
 
 .ring .reps {
   color: var(--mute);
-  font-size: 15px;
+  font-size: clamp(12px, 5.5cqi, 15px);
 }
 
+/* One line; SetDots scrolls it to the current set and fades the hidden sides. */
 .set-dots {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
   gap: 6px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
   list-style: none;
   margin: 0;
-  padding: 0;
+  /* Room for the outline of the current set. */
+  padding: 5px;
+}
+
+.set-dots::-webkit-scrollbar {
+  display: none;
+}
+
+.set-dots.more-before {
+  mask-image: linear-gradient(to right, transparent, #000 40px);
+}
+
+.set-dots.more-after {
+  mask-image: linear-gradient(to left, transparent, #000 40px);
+}
+
+.set-dots.more-before.more-after {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 40px,
+    #000 calc(100% - 40px),
+    transparent
+  );
 }
 
 .set-dots li {
+  flex: none;
   width: 34px;
   height: 34px;
   border-radius: 50%;
@@ -250,7 +530,7 @@
   color: var(--on-red);
 }
 
-.set-dots li.current {
+.set-dots li[aria-current] {
   outline: 2px solid #f3efeb;
   outline-offset: 2px;
   color: #f3efeb;
@@ -258,53 +538,61 @@
 
 .controls {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   min-height: 48px;
   min-width: 48px;
-  border-radius: 10px;
+  border-radius: 50%;
   border: 1px solid #4a4542;
   background: #2c2826;
   font-weight: 600;
-  padding: 0 14px;
+}
+
+/* Beeps and voice at both ends: plain icons, struck through and dimmed when off. */
+.controls .toggle {
+  border-color: transparent;
+  background: none;
+  color: #f3efeb;
+}
+
+.controls .toggle[aria-pressed="false"] {
+  color: #8c857f;
+}
+
+/* Beeps and voice at both ends: plain icons, struck through and dimmed when off. */
+.controls .toggle {
+  border-color: transparent;
+  background: none;
+  color: #f3efeb;
+}
+
+.controls .toggle[aria-pressed="false"] {
+  color: #8c857f;
 }
 
 .controls .go {
   background: var(--red);
   border-color: var(--red);
   color: var(--on-red);
-  min-width: 150px;
+  min-height: 60px;
+  min-width: 60px;
+  border-radius: 30px;
+  padding: 0 16px;
   font-size: 18px;
-}
-
-.options {
-  display: flex;
-  gap: 16px;
-  font-size: 14px;
-  color: var(--mute);
-}
-
-.options label {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  cursor: pointer;
-}
-
-.options input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--red);
 }
 
 .player .next,
 .player .hint {
   color: var(--mute);
+  font-size: 15px;
   text-align: center;
   min-height: 1.5em;
   margin: 0;
@@ -389,12 +677,6 @@
   to {
     transform: none;
     opacity: 1;
-  }
-}
-
-@media (max-width: 600px) {
-  .ring {
-    width: min(100%, 240px);
   }
 }
 

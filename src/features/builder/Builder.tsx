@@ -7,6 +7,7 @@ import { locale, localize, messages } from '../../i18n';
 import { describeSettings, toMinutes } from '../../i18n/format';
 import { navigation } from '../../router';
 import { findSaved, fingerprint, saveProgram } from '../../storage/programs';
+import { CloseIcon } from '../../ui/icons';
 import { LinkError, Loading, useDecodedProgram } from '../program/ProgramRoute';
 import { sessionSeconds } from '../program/session';
 import { ShareButton } from '../share/ShareButton';
@@ -100,7 +101,7 @@ function Builder({ initial, original }: { initial: Program; original?: string | 
   const update = (index: number, item: ProgramItem) =>
     edit((draft) => ({ ...draft, program: updateItem(draft.program, index, item) }));
   /** Leaves without keeping the changes: back to the previous page of the app, else to the program. */
-  const cancel = () => {
+  const close = () => {
     if (navigation.value > 0) history.back();
     else location.hash = original ? `#/p/${original}` : '#/';
   };
@@ -296,8 +297,14 @@ function Builder({ initial, original }: { initial: Program; original?: string | 
             {dirty ? m.builder.save : `✓ ${m.builder.saved}`}
           </button>
           <ShareButton payload={payload} title={clean.title} />
-          <button type="button" class="button cancel" onClick={cancel}>
-            {m.builder.cancel}
+          <button
+            type="button"
+            class="icon-button close"
+            aria-label={m.builder.close}
+            title={m.builder.close}
+            onClick={close}
+          >
+            <CloseIcon />
           </button>
         </div>
       </div>

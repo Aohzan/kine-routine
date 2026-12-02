@@ -74,17 +74,19 @@ export function ExerciseFilters({ filter }: { filter: ExerciseFilter }) {
       {TAG_FAMILIES.map((family) => (
         <fieldset key={family} class="filter">
           <legend>{m.tags.families[family]}</legend>
-          {usedTags[family].map((value) => (
-            <button
-              key={value}
-              type="button"
-              class="chip"
-              aria-pressed={filter.selection[family]?.includes(value) ?? false}
-              onClick={() => filter.toggle(family, value)}
-            >
-              {(m.tags[family] as Readonly<Record<string, string>>)[value] ?? value}
-            </button>
-          ))}
+          <div class="chips">
+            {usedTags[family].map((value) => (
+              <button
+                key={value}
+                type="button"
+                class="chip"
+                aria-pressed={filter.selection[family]?.includes(value) ?? false}
+                onClick={() => filter.toggle(family, value)}
+              >
+                {(m.tags[family] as Readonly<Record<string, string>>)[value] ?? value}
+              </button>
+            ))}
+          </div>
         </fieldset>
       ))}
       <p class="library-count" aria-live="polite">
