@@ -133,7 +133,7 @@ kine-routine/
 ├── .releaserc.json, scripts/release.sh
 ├── mise.toml, .pre-commit-config.yaml, committed.toml
 ├── README.md, CONTRIBUTING.md, AGENTS.md, CLAUDE.md
-├── LICENSE                         # MIT, code, « Copyright (c) 2026 Matthieu »
+├── LICENSE                         # MIT, code, « Copyright (c) 2026 Aohzan »
 └── LICENSE-CONTENT.md              # CC BY-NC-SA 4.0, schémas et textes des exercices
 ```
 
@@ -883,7 +883,7 @@ Note : semantic-release démarre à `1.0.0` dès le premier `feat` (lot 1). La
 3. **Déploiement** : seulement quand semantic-release publie une version.
 4. **Licences** : code sous MIT ; schémas et textes des exercices sous
    **CC BY-NC-SA 4.0** (attribution, pas d'usage commercial, dérivés sous la même
-   licence) dans `LICENSE-CONTENT.md`. Copyright « (c) 2026 Matthieu » dans les
+   licence) dans `LICENSE-CONTENT.md`. Copyright « (c) 2026 Aohzan » dans les
    deux, comme tes autres dépôts. Le README et `CONTRIBUTING.md` précisent qu'une
    contribution d'exercice est acceptée sous ces deux licences. L'app affiche les
    licences et le copyright dans les réglages et en pied de la fiche imprimable.
