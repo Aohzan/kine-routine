@@ -9,7 +9,7 @@ program, share it by link or QR code, follow it with a guided timer. No server.
 
 | Path | Content |
 | --- | --- |
-| `src/main.tsx`, `src/app.tsx`, `src/router.ts` | Bootstrap, routes of the fragment (`#/exercises/<id>`, `#/p/<payload>`, `#/p/<payload>/play`, `#/new`, `#/edit/<payload>`, `#/programs`) |
+| `src/main.tsx`, `src/app.tsx`, `src/router.ts` | Bootstrap, routes of the fragment (`#/exercises/<id>`, `#/p/<payload>`, `#/p/<payload>/play`, `#/new`, `#/edit/<payload>`, `#/programs`, `#/history`) |
 | `src/domain/` | Types, tag values, Valibot schemas (with a compile-time check against the types) |
 | `src/exercises/<id>.ts` | One exercise per file, loaded by `registry.ts` with `import.meta.glob`; `_template.ts` is the model |
 | `src/exercises/validate.ts` | Checks beyond the types (file name, interpolable poses, viewBox); `registry.test.ts` runs it in the build |
@@ -18,13 +18,13 @@ program, share it by link or QR code, follow it with a guided timer. No server.
 | `src/cues/` | Beeps (Web Audio), voice (speechSynthesis), screen wake lock |
 | `src/figure/` | SVG figures: geometry, `Figure`, `Slideshow` |
 | `src/i18n/` | `fr.ts` (reference), `en.ts` (same keys, checked by tsc), `format.ts` |
-| `src/features/` | Pages: home (sample and recent programs), library and exercise sheet, builder, program overview, player, my programs, share and QR code, pose workshop (`#/dev/poses`, dev server only) |
+| `src/features/` | Pages: home (sample and recent programs), library and exercise sheet, builder, program overview, player (with the session recorder), my programs, history (streak, chart, backup), share and QR code, pose workshop (`#/dev/poses`, dev server only) |
 | `src/test/programs.ts` | Reference programs of the tests, including the prototype session (56 steps, 1030 s) |
-| `src/storage/` | `localStorage` with an in-memory fallback (`local.ts`): settings, saved programs (`programs.ts`, saved at the first session) |
+| `src/storage/` | `localStorage` with an in-memory fallback and cross-tab sync (`local.ts`): settings, saved programs (`programs.ts`, saved at the first session), sessions (`history.ts`), JSON export and import (`backup.ts`) |
 | `index.html`, `vite.config.ts` | Entry page (with the CSP), base path `/kine-routine/` |
 | `scripts/release.sh` | Writes the released version in `package.json` |
 
-The remaining layout (session history…) is in
+The remaining layout (print sheet, calendar…) is in
 section 1 of `PLAN.md`: add a row here when a directory lands.
 
 ## Conventions
@@ -45,6 +45,8 @@ section 1 of `PLAN.md`: add a row here when a directory lands.
 - The builder rewrites its own fragment with `history.replaceState` (debounced:
   Safari throttles it); pages keyed on `navigation` remount on a real
   fragment change.
+- Chart colours are the `--chart-*` tokens, checked for colour-blind
+  separation and contrast in both themes; check new ones the same way.
 - No resource loaded from another origin at runtime (fonts are self-hosted): the
   app must work offline and leak nothing.
 - `npm run build` runs `vitest run src/exercises` before `vite build`: an

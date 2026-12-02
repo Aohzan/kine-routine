@@ -51,6 +51,7 @@ export function Header() {
       <nav>
         <a href={href('exercises')}>{m.nav.exercises}</a>
         <a href={href('programs')}>{m.nav.programs}</a>
+        <a href={href('history')}>{m.nav.history}</a>
         <a href={href('new')}>{m.nav.create}</a>
       </nav>
       <div class="header-tools">

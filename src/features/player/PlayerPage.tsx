@@ -10,11 +10,15 @@ import { getExercise } from '../../exercises/registry';
 import { Slideshow } from '../../figure/Slideshow';
 import { localize, type Messages, messages } from '../../i18n';
 import { formatClock, toMinutes } from '../../i18n/format';
-import { markPlayed } from '../../storage/programs';
+import { rateSession, sessions } from '../../storage/history';
 import { settings, updateSettings } from '../../storage/settings';
 import { launchConfetti } from '../../ui/confetti';
-import { sessionSteps } from '../program/session';
+import { showToast } from '../../ui/Toast';
+import { RatingForm } from '../history/RatingForm';
+import { sessionDays, streak } from '../history/stats';
+import { sessionSteps, today } from '../program/session';
 import { Ring } from './Ring';
+import { createRecorder } from './recorder';
 import './player.css';
 
 /** "Left side · 2 of 4", or "Set 2 of 3" for a bilateral exercise. */
@@ -87,13 +91,20 @@ export function PlayerPage({ payload, program }: { payload: string; program: Pro
     else releaseScreen();
   }, [running]);
 
-  // The first start saves the program in "My programs" and dates the session.
-  const played = useRef(false);
+  // Sessions go to the history; the first one also saves the program in "My programs".
+  const recorder = useMemo(() => createRecorder(program, steps), [program, steps]);
   useEffect(() => {
-    if (!running || played.current) return;
-    played.current = true;
-    markPlayed(program);
-  }, [running, program]);
+    const stop = player.state.subscribe((state) => recorder.track(state));
+    const onHidden = () => document.visibilityState === 'hidden' && recorder.flush();
+    document.addEventListener('visibilitychange', onHidden);
+    window.addEventListener('pagehide', recorder.flush);
+    return () => {
+      stop();
+      recorder.flush();
+      document.removeEventListener('visibilitychange', onHidden);
+      window.removeEventListener('pagehide', recorder.flush);
+    };
+  }, [player, recorder]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -152,6 +163,14 @@ export function PlayerPage({ payload, program }: { payload: string; program: Pro
   const itemSlots = steps.filter((s) => s.item === step.item && isEffort(s));
   const items = [...new Set(steps.map((s) => s.item))];
   const efforts = steps.filter(isEffort);
+  const record = bravo ? sessions.value.find((s) => s.id === recorder.sessionId()) : undefined;
+  const programStreak = record
+    ? streak(
+        sessionDays(sessions.value.filter((s) => s.programId === record.programId)),
+        today(),
+        program.schedule?.days,
+      )
+    : 0;
   const setupProgress = step.kind === 'setup' ? Math.min(1, elapsedMs / (step.seconds * 1000)) : 1;
 
   return (
@@ -318,10 +337,26 @@ export function PlayerPage({ payload, program }: { payload: string; program: Pro
         <div class="bravo-box">
           <h2 id="bravo-title">{m.finish.title}</h2>
           <p>{m.finish.summary(items.length, efforts.length, toMinutes(totalSeconds(steps)))}</p>
+          {record && (
+            <>
+              <p class="bravo-streak">{m.finish.streak(programStreak)}</p>
+              <RatingForm
+                key={record.id}
+                onSave={(rating) => {
+                  rateSession(record.id, rating);
+                  showToast(m.finish.saved);
+                  setBravo(false);
+                }}
+                onSkip={() => setBravo(false)}
+              />
+            </>
+          )}
           <p class="bravo-actions">
-            <button type="button" class="button primary" onClick={() => setBravo(false)}>
-              {m.finish.close}
-            </button>
+            {!record && (
+              <button type="button" class="button primary" onClick={() => setBravo(false)}>
+                {m.finish.close}
+              </button>
+            )}
             <a class="button" href={`#/p/${payload}`}>
               {m.finish.back}
             </a>

@@ -8,6 +8,7 @@ import { render } from 'preact';
 import { App } from './app';
 import { locale } from './i18n';
 import { listenToHash } from './router';
+import { persistSessions } from './storage/history';
 import { persistPrograms } from './storage/programs';
 import { persistSettings, settings } from './storage/settings';
 
@@ -20,6 +21,7 @@ effect(() => {
 });
 persistSettings();
 persistPrograms();
+persistSessions();
 listenToHash();
 
 const root = document.getElementById('app');
