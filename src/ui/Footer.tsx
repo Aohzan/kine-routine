@@ -6,7 +6,7 @@ export function Footer() {
     <footer class="site-footer">
       <p class="disclaimer">{m.disclaimer}</p>
       <p>
-        © 2026 Matthieu ·{' '}
+        © 2026 Aohzan ·{' '}
         <a href="https://github.com/Aohzan/kine-routine/blob/main/LICENSE">{m.footer.code}</a> ·{' '}
         <a href="https://github.com/Aohzan/kine-routine/blob/main/LICENSE-CONTENT.md">
           {m.footer.content}
