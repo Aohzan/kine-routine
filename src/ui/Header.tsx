@@ -50,6 +50,8 @@ export function Header() {
       </a>
       <nav>
         <a href={href('exercises')}>{m.nav.exercises}</a>
+        <a href={href('programs')}>{m.nav.programs}</a>
+        <a href={href('new')}>{m.nav.create}</a>
       </nav>
       <div class="header-tools">
         <fieldset class="seg">

@@ -5,6 +5,7 @@
   --limbf: #77716b;
   --line: #3d3936;
   --red: #ff5a48;
+  --on-red: #1d1b1a;
   --band: #9db2c6;
   --mute: #bdb6af;
   --focus: #ffb4a9;
@@ -246,7 +247,7 @@
 .set-dots li.left.done {
   background: var(--red);
   border-color: var(--red);
-  color: #fff;
+  color: var(--on-red);
 }
 
 .set-dots li.current {
@@ -275,7 +276,7 @@
 .controls .go {
   background: var(--red);
   border-color: var(--red);
-  color: #fff;
+  color: var(--on-red);
   min-width: 150px;
   font-size: 18px;
 }

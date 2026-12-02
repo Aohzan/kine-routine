@@ -32,3 +32,7 @@ export function formatClock(seconds: number): string {
 
 /** Minutes, rounded, at least 1. */
 export const toMinutes = (seconds: number) => Math.max(1, Math.round(seconds / 60));
+
+/** Date of an ISO date-time in the user's language, e.g. "2 déc. 2026". */
+export const formatDate = (iso: string, locale: string) =>
+  new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(new Date(iso));
