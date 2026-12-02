@@ -1,11 +1,13 @@
 import { messages } from '../i18n';
 import { route } from '../router';
 import { InstallLink } from './InstallLink';
+import { Preferences } from './Preferences';
 
 export function Footer() {
   const m = messages.value;
   return (
     <footer class="site-footer">
+      <Preferences />
       <p class="disclaimer">{m.disclaimer}</p>
       <p>
         © 2026 Aohzan ·{' '}

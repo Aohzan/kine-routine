@@ -5,9 +5,10 @@ export const fr = {
   },
   nav: {
     skip: 'Aller au contenu',
+    main: 'Menu principal',
     home: 'Accueil',
     exercises: 'Exercices',
-    programs: 'Mes programmes',
+    programs: 'Programmes',
     create: 'Créer',
     history: 'Historique',
     language: 'Langue',
@@ -169,7 +170,6 @@ export const fr = {
       other: 'Une valeur est hors limites.',
     },
     preview: 'Aperçu',
-    cancel: 'Annuler',
     save: 'Enregistrer',
     saved: 'Enregistré',
   },
@@ -215,7 +215,7 @@ export const fr = {
     beeps: 'Bips',
     voice: 'Voix',
     phases: {
-      setup: 'Mettez-vous en place',
+      setup: 'Mettez\u2011vous en place',
       switch: 'Changez de côté',
       rest: 'Repos',
       hold: 'Tenez',
@@ -226,7 +226,7 @@ export const fr = {
     side: { left: 'Côté gauche', right: 'Côté droit' },
     sideShort: { left: 'G', right: 'D' },
     set: (n: number, total: number) => `Série ${n} sur ${total}`,
-    sideSet: (side: string, n: number, total: number) => `${side} · ${n} sur ${total}`,
+    sideSet: (side: string, n: number, total: number) => `${side}\u00a0· ${n} sur ${total}`,
     reps: (n: number) => `${n} répétitions`,
     manualHint: 'Appuyez sur Fait à la fin de la série.',
     upNext: (what: string) => `Ensuite : ${what}`,
@@ -234,6 +234,10 @@ export const fr = {
     remaining: (time: string) => `Reste ${time}`,
     sets: 'Séries de cet exercice',
     exercises: 'Exercices du programme',
+    prevExercise: 'Exercice précédent',
+    nextExercise: 'Exercice suivant',
+    chooseExercise: 'Aller à un autre exercice',
+    close: 'Fermer',
   },
   voice: {
     setup: (name: string, side: 'left' | 'right' | null) =>

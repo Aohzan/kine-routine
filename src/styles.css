@@ -9,6 +9,8 @@
   --red: light-dark(#c42f22, #ff6b5b);
   /* Text on --red: white on the dark red, near black on the light red (contrast >= 4.5:1). */
   --on-red: light-dark(#ffffff, #1d1b1a);
+  /* Header and footer: a step off the page background. */
+  --chrome: light-dark(#f6f3f0, #1c1a18);
   /* Chart series, checked with the dataviz palette validator (light and dark). */
   --chart-pain: light-dark(#c42f22, #f0705f);
   --chart-difficulty: light-dark(#2f6fb3, #5fa0dc);
@@ -189,10 +191,11 @@ button {
 
 .site-header {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 8px 24px;
-  padding: 10px max(5vw, 16px);
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px max(5vw, 16px);
+  background: var(--chrome);
   border-bottom: 1px solid var(--line);
 }
 
@@ -200,38 +203,80 @@ button {
   font: 700 26px / 1 var(--font-display);
   color: var(--red);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .site-header nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 20px;
+  gap: 4px;
 }
 
 .site-header nav a {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
   font-weight: 600;
   text-decoration: none;
+  color: var(--mute);
 }
 
-.header-tools {
-  display: flex;
-  gap: 8px;
-  margin-left: auto;
+.site-header nav a:hover,
+.site-header nav a[aria-current="page"] {
+  color: var(--ink);
+}
+
+.site-header nav a[aria-current="page"] {
+  background: var(--bg);
+}
+
+/* Phones: the icon above a short label, so that the menu holds on one line. */
+@media (max-width: 600px) {
+  .brand {
+    font-size: 22px;
+  }
+
+  .site-header nav {
+    gap: 0;
+  }
+
+  .site-header nav a {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-width: 64px;
+    min-height: 52px;
+    padding: 2px 4px;
+    font-size: 12px;
+    line-height: 1.1;
+  }
 }
 
 .site-footer {
   padding: 24px max(5vw, 16px);
+  background: var(--chrome);
   border-top: 1px solid var(--line);
   color: var(--mute);
   font-size: 14px;
 }
 
-.site-footer p {
+.site-footer > * {
   max-width: 1180px;
   margin: 0 auto 8px;
+}
+
+.preferences {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.preferences .seg,
+.preferences .icon-button {
+  background: var(--bg);
+  color: var(--ink);
 }
 
 .disclaimer {
@@ -286,10 +331,8 @@ button {
 }
 
 .filter {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  align-items: center;
+  /* The floated legend sits left of the chips, which scroll in the rest of the line. */
+  display: block;
   border: 0;
   margin: 0;
   padding: 0;
@@ -298,13 +341,41 @@ button {
 .filter legend {
   float: left;
   min-width: 6.5rem;
+  min-height: 40px;
+  line-height: 40px;
   margin-right: 6px;
   color: var(--mute);
   font-size: 14px;
   font-weight: 600;
 }
 
+/* One line of chips per family, scrolled sideways when it does not fit. */
+.chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .filter legend {
+    min-width: 5.2rem;
+  }
+
+  .library-tools .chips {
+    margin-right: calc(-1 * max(5vw, 16px));
+    padding-right: max(5vw, 16px);
+  }
+}
+
 .chip {
+  flex-shrink: 0;
+  white-space: nowrap;
   min-height: 40px;
   padding: 0 14px;
   border-radius: 999px;
@@ -592,6 +663,15 @@ button {
   }
 }
 
+.home-more {
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+}
+
+.home-more h2 {
+  font-size: clamp(26px, 4vw, 34px);
+}
+
 .home-actions {
   display: flex;
   flex-wrap: wrap;
@@ -614,6 +694,40 @@ button {
   flex-wrap: wrap;
   gap: 10px;
   align-items: center;
+}
+
+/* Phones: one line, the secondary actions as icons. */
+@media (max-width: 600px) {
+  .overview-actions {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .overview-actions .primary {
+    flex: 1;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 12px;
+  }
+
+  .overview-actions .with-icon {
+    flex: none;
+    justify-content: center;
+    min-width: 52px;
+    min-height: 56px;
+    padding: 0;
+  }
+
+  .overview-actions .button-label,
+  .overview-actions .long-label {
+    display: none;
+  }
+}
+
+@media (min-width: 601px) {
+  .overview-actions .short-label {
+    display: none;
+  }
 }
 
 /* ---------- Form fields ---------- */

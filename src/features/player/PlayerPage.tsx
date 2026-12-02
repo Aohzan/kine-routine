@@ -13,12 +13,25 @@ import { formatClock, toMinutes } from '../../i18n/format';
 import { rateSession, sessions } from '../../storage/history';
 import { settings, updateSettings } from '../../storage/settings';
 import { launchConfetti } from '../../ui/confetti';
+import {
+  BackIcon,
+  BeepsIcon,
+  CheckIcon,
+  NextIcon,
+  PauseIcon,
+  PlayIcon,
+  PrevIcon,
+  RestartIcon,
+  VoiceIcon,
+} from '../../ui/icons';
 import { showToast } from '../../ui/Toast';
 import { RatingForm } from '../history/RatingForm';
 import { sessionDays, streak } from '../history/stats';
 import { sessionSteps, today } from '../program/session';
+import { ExerciseNav } from './ExerciseNav';
 import { Ring } from './Ring';
 import { createRecorder } from './recorder';
+import { SetDots } from './SetDots';
 import './player.css';
 
 /** "Left side · 2 of 4", or "Set 2 of 3" for a bilateral exercise. */
@@ -171,160 +184,197 @@ export function PlayerPage({ payload, program }: { payload: string; program: Pro
         program.schedule?.days,
       )
     : 0;
+  const left = remainingSeconds(steps, index, elapsedMs);
+  const manual = step.kind === 'manual' && running;
+  const toggleLabel = running
+    ? m.player.pause
+    : fresh || finished
+      ? m.player.start
+      : m.player.resume;
   const setupProgress = step.kind === 'setup' ? Math.min(1, elapsedMs / (step.seconds * 1000)) : 1;
 
   return (
     <main id="main" class="player">
-      <div class="player-bar">
-        <a href={`#/p/${payload}`}>← {m.player.back}</a>
-        <span class="player-title" lang={program.lang}>
-          {program.title}
-        </span>
-        <span class="player-left">
-          {m.player.remaining(formatClock(remainingSeconds(steps, index, elapsedMs)))}
-        </span>
-      </div>
-      <nav class="item-tabs" aria-label={m.player.exercises}>
-        {items.map((i) => {
-          const itemSteps = efforts.filter((s) => s.item === i);
-          const done = itemSteps.filter((s) => steps.indexOf(s) < index).length;
-          const state = finished || i < step.item ? 'done' : i === step.item ? 'current' : '';
-          const tabExercise = exerciseOf(i);
-          return (
-            <button
-              key={i}
-              type="button"
-              class={state}
-              aria-current={i === step.item ? 'step' : undefined}
-              onClick={() => player.jumpToItem(i)}
-            >
-              {tabExercise ? localize(tabExercise.name) : ''}
-              <i
-                style={{
-                  width: `${state === 'done' ? 100 : state === 'current' ? (100 * done) / itemSteps.length : 0}%`,
-                }}
-              />
-            </button>
-          );
-        })}
-      </nav>
-      <div class="player-grid">
-        <section class="player-timer">
-          <Ring fraction={fraction} hold={isEffort(step) && !finished}>
-            <span class={`phase${isEffort(step) ? ' effort' : ''}`}>
-              {finished ? m.player.phases.finished : m.player.phases[step.kind]}
-            </span>
-            <span class="big" aria-hidden="true">
-              {big}
-            </span>
-            <span class="who">{finished ? '' : describeSet(step, m)}</span>
-            {!finished && step.reps !== undefined && (
-              <span class="reps">{m.player.reps(step.reps)}</span>
-            )}
-          </Ring>
-          <ol class="set-dots" aria-label={m.player.sets}>
-            {itemSlots.map((s) => {
-              const done = finished || s.slot < step.slot;
-              const label = s.side ? m.player.sideShort[s.side] : String(s.set);
-              return (
-                <li
-                  key={s.slot}
-                  class={`${s.side ?? ''}${done ? ' done' : ''}${s.slot === step.slot && !finished ? ' current' : ''}`}
-                  title={describeSet(s, m)}
+      {/* Phones: this part fills the screen, the instructions come below. */}
+      <div class="player-live">
+        <div class="player-bar">
+          <a href={`#/p/${payload}`} aria-label={m.player.back} title={m.player.back}>
+            <BackIcon />
+            <span class="button-label">{m.player.back}</span>
+          </a>
+          <span class="player-title" lang={program.lang}>
+            {program.title}
+          </span>
+          <span class="player-left">{m.player.remaining(formatClock(left))}</span>
+          <button
+            type="button"
+            class="icon-button"
+            aria-label={m.player.restart}
+            title={m.player.restart}
+            onClick={() => player.restart()}
+          >
+            <RestartIcon />
+          </button>
+        </div>
+        <nav class="item-tabs" aria-label={m.player.exercises}>
+          {items.map((i) => {
+            const itemSteps = efforts.filter((s) => s.item === i);
+            const done = itemSteps.filter((s) => steps.indexOf(s) < index).length;
+            const state = finished || i < step.item ? 'done' : i === step.item ? 'current' : '';
+            const tabExercise = exerciseOf(i);
+            return (
+              <button
+                key={i}
+                type="button"
+                class={state}
+                aria-current={i === step.item ? 'step' : undefined}
+                onClick={() => player.jumpToItem(i)}
+              >
+                {tabExercise ? localize(tabExercise.name) : ''}
+                <i
+                  style={{
+                    width: `${state === 'done' ? 100 : state === 'current' ? (100 * done) / itemSteps.length : 0}%`,
+                  }}
+                />
+              </button>
+            );
+          })}
+        </nav>
+        <ExerciseNav
+          entries={items.map((i) => {
+            const entryExercise = exerciseOf(i);
+            return { item: i, name: entryExercise ? localize(entryExercise.name) : '' };
+          })}
+          current={items.indexOf(step.item)}
+          finished={finished}
+          progress={finished ? 1 : 1 - left / totalSeconds(steps)}
+          onJump={(i) => player.jumpToItem(i)}
+        />
+        <div class="player-grid">
+          <section class="player-timer">
+            <Ring fraction={fraction} hold={isEffort(step) && !finished}>
+              <span class={`phase${isEffort(step) ? ' effort' : ''}`}>
+                {finished ? m.player.phases.finished : m.player.phases[step.kind]}
+              </span>
+              <span class="big" aria-hidden="true">
+                {big}
+              </span>
+              <span class="who">{finished ? '' : describeSet(step, m)}</span>
+              {!finished && step.reps !== undefined && (
+                <span class="reps">{m.player.reps(step.reps)}</span>
+              )}
+            </Ring>
+            <SetDots
+              slots={itemSlots}
+              current={step.slot}
+              finished={finished}
+              labelOf={(s) => describeSet(s, m)}
+            />
+            <div class="controls">
+              <button
+                type="button"
+                class="toggle"
+                aria-pressed={settings.value.beeps}
+                aria-label={m.player.beeps}
+                title={m.player.beeps}
+                onClick={() => updateSettings({ beeps: !settings.value.beeps })}
+              >
+                <BeepsIcon off={!settings.value.beeps} />
+              </button>
+              <button
+                type="button"
+                aria-label={m.player.prev}
+                title={m.player.prev}
+                onClick={() => player.prev()}
+              >
+                <PrevIcon />
+              </button>
+              {manual ? (
+                <button type="button" class="go" onClick={() => player.done()}>
+                  <CheckIcon /> {m.player.done}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  class="go"
+                  aria-label={toggleLabel}
+                  title={toggleLabel}
+                  onClick={toggle}
                 >
-                  {label}
-                </li>
-              );
-            })}
-          </ol>
-          <div class="controls">
-            <button type="button" aria-label={m.player.prev} onClick={() => player.prev()}>
-              ◀
-            </button>
-            {step.kind === 'manual' && running ? (
-              <button type="button" class="go" onClick={() => player.done()}>
-                {m.player.done}
+                  {running ? <PauseIcon /> : <PlayIcon />}
+                </button>
+              )}
+              <button
+                type="button"
+                aria-label={m.player.next}
+                title={m.player.next}
+                onClick={() => player.next()}
+              >
+                <NextIcon />
               </button>
-            ) : (
-              <button type="button" class="go" onClick={toggle}>
-                {running ? m.player.pause : fresh || finished ? m.player.start : m.player.resume}
-              </button>
-            )}
-            <button type="button" aria-label={m.player.next} onClick={() => player.next()}>
-              ▶
-            </button>
-            <button type="button" onClick={() => player.restart()}>
-              {m.player.restart}
-            </button>
-          </div>
-          {step.kind === 'manual' && running && (
-            <p class="hint">
-              {m.player.manualHint}{' '}
-              <button type="button" class="link-button" onClick={toggle}>
-                {m.player.pause}
-              </button>
-            </p>
-          )}
-          <div class="options">
-            <label>
-              <input
-                type="checkbox"
-                checked={settings.value.beeps}
-                onChange={(event) => updateSettings({ beeps: event.currentTarget.checked })}
-              />{' '}
-              {m.player.beeps}
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                checked={settings.value.voice}
-                onChange={(event) => {
-                  updateSettings({ voice: event.currentTarget.checked });
-                  if (!event.currentTarget.checked) stopVoice();
+              <button
+                type="button"
+                class="toggle"
+                aria-pressed={settings.value.voice}
+                aria-label={m.player.voice}
+                title={m.player.voice}
+                onClick={() => {
+                  if (settings.value.voice) stopVoice();
+                  updateSettings({ voice: !settings.value.voice });
                 }}
-              />{' '}
-              {m.player.voice}
-            </label>
-          </div>
-          <p class="next">{nextText}</p>
-          <p class="sr-only" aria-live="polite">
-            {announcement}
-          </p>
-        </section>
-        <section class="stage player-stage">
-          {exercise && <Slideshow views={exercise.views} name={name} progress={setupProgress} />}
-        </section>
-        <section class="player-howto">
-          {exercise && (
-            <>
-              <h2>{name}</h2>
-              <p class="target">{localize(exercise.target)}</p>
-              {item?.note && (
-                <p class="item-note" lang={program.lang}>
-                  {item.note}
-                </p>
-              )}
-              <ol class="steps">
-                {exercise.steps.map((s) => (
-                  <li key={s.en}>{localize(s)}</li>
-                ))}
-              </ol>
-              {exercise.variants?.map((variant) => (
-                <p key={variant.en} class="variant">
-                  {localize(variant)}
-                </p>
-              ))}
-              {exercise.cautions && (
-                <ul class="notes cautions">
-                  {exercise.cautions.map((caution) => (
-                    <li key={caution.en}>{localize(caution)}</li>
-                  ))}
-                </ul>
-              )}
-            </>
-          )}
-        </section>
+              >
+                <VoiceIcon off={!settings.value.voice} />
+              </button>
+            </div>
+            {manual ? (
+              <p class="hint">
+                {m.player.manualHint}{' '}
+                <button type="button" class="link-button" onClick={toggle}>
+                  {m.player.pause}
+                </button>
+              </p>
+            ) : (
+              <p class="next">{nextText}</p>
+            )}
+            <p class="sr-only" aria-live="polite">
+              {announcement}
+            </p>
+          </section>
+          <section class="stage player-stage">
+            {exercise && <Slideshow views={exercise.views} name={name} progress={setupProgress} />}
+          </section>
+        </div>
       </div>
+      <section class="player-howto">
+        {exercise && (
+          <>
+            <h2>{name}</h2>
+            <p class="target">{localize(exercise.target)}</p>
+            {item?.note && (
+              <p class="item-note" lang={program.lang}>
+                {item.note}
+              </p>
+            )}
+            <ol class="steps">
+              {exercise.steps.map((s) => (
+                <li key={s.en}>{localize(s)}</li>
+              ))}
+            </ol>
+            {exercise.variants?.map((variant) => (
+              <p key={variant.en} class="variant">
+                {localize(variant)}
+              </p>
+            ))}
+            {exercise.cautions && (
+              <ul class="notes cautions">
+                {exercise.cautions.map((caution) => (
+                  <li key={caution.en}>{localize(caution)}</li>
+                ))}
+              </ul>
+            )}
+          </>
+        )}
+      </section>
       <canvas ref={confetti} class="confetti" />
       {/* biome-ignore lint/a11y/useKeyWithClickEvents: a click on the backdrop closes the dialog; Escape already does natively. */}
       <dialog

@@ -7,6 +7,7 @@ import { localize, messages } from '../../i18n';
 import { describeSettings, toMinutes } from '../../i18n/format';
 import { href } from '../../router';
 import { findSaved, saveProgram } from '../../storage/programs';
+import { EditIcon, SaveIcon } from '../../ui/icons';
 import { StorageWarning } from '../programs/Programs';
 import { ShareButton } from '../share/ShareButton';
 import { currentStage, sessionSteps } from './session';
@@ -32,14 +33,29 @@ export function Overview({ payload, program }: { payload: string; program: Progr
       )}
       <p class="overview-actions">
         <a class="button primary big" href={`#/p/${payload}/play`}>
-          ▶ {m.program.start}
+          ▶ <span class="long-label">{m.program.start}</span>
+          <span class="short-label">{m.player.start}</span>
         </a>
         <ShareButton payload={payload} title={program.title} />
-        <a class="button" href={`#/edit/${payload}`}>
-          {m.programs.edit}
+        <a
+          class="button with-icon"
+          href={`#/edit/${payload}`}
+          aria-label={m.programs.edit}
+          title={m.programs.edit}
+        >
+          <EditIcon />
+          <span class="button-label">{m.programs.edit}</span>
         </a>
-        <button type="button" class="button" disabled={saved} onClick={() => saveProgram(program)}>
-          {saved ? `✓ ${m.programs.saved}` : m.programs.save}
+        <button
+          type="button"
+          class="button with-icon"
+          disabled={saved}
+          aria-label={saved ? m.programs.saved : m.programs.save}
+          title={saved ? m.programs.saved : m.programs.save}
+          onClick={() => saveProgram(program)}
+        >
+          <SaveIcon saved={saved} />
+          <span class="button-label">{saved ? m.programs.saved : m.programs.save}</span>
         </button>
       </p>
       <StorageWarning />

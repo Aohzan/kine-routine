@@ -147,12 +147,32 @@ details[open] > summary::before {
 
 .builder-actions {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
 }
 
-.builder-actions .cancel {
+.builder-actions .close {
   margin-left: auto;
+  min-width: 48px;
+  min-height: 48px;
+  background: var(--bg);
+}
+
+/* Phones: one line of actions (share as an icon), and no bar over the field being typed in. */
+@media (max-width: 600px) {
+  .builder-actions .button {
+    padding: 0 14px;
+  }
+
+  .builder-actions .button-label {
+    display: none;
+  }
+}
+
+@media (max-width: 600px), (pointer: coarse) {
+  .builder:has(:is(input, textarea, select):focus) .builder-bar {
+    position: static;
+  }
 }
 
 .issues {

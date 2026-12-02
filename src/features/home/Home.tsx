@@ -15,9 +15,8 @@ export function Home() {
   const sample = usePayload(useMemo(() => sampleProgram(current), [current]));
   const recent = [...savedPrograms.value].sort(byRecency).slice(0, RECENT);
 
-  return (
-    <main id="main" class="page home">
-      <h1>{m.home.title}</h1>
+  const intro = (
+    <>
       <p class="lead">{m.home.intro}</p>
       <p class="home-actions">
         <a class="button primary" href={href('new')}>
@@ -33,19 +32,34 @@ export function Home() {
         </a>
         <InstallLink class="button" />
       </p>
-      {recent.length > 0 && (
-        <section>
-          <h2>{m.home.recent}</h2>
-          <ul class="saved-list">
-            {recent.map((saved) => (
-              <SavedRow key={saved.id} saved={saved} compact />
-            ))}
-          </ul>
-          <p>
-            <a href={href('programs')}>{m.home.all}</a>
-          </p>
+    </>
+  );
+
+  // Once a program is saved, the page opens on it: the presentation moves below.
+  if (recent.length > 0) {
+    return (
+      <main id="main" class="page home">
+        <h1>{m.home.recent}</h1>
+        <ul class="saved-list">
+          {recent.map((saved) => (
+            <SavedRow key={saved.id} saved={saved} compact />
+          ))}
+        </ul>
+        <p>
+          <a href={href('programs')}>{m.home.all}</a>
+        </p>
+        <section class="home-more">
+          <h2>{m.home.title}</h2>
+          {intro}
         </section>
-      )}
+      </main>
+    );
+  }
+
+  return (
+    <main id="main" class="page home">
+      <h1>{m.home.title}</h1>
+      {intro}
     </main>
   );
 }
