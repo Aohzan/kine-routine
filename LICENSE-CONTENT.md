@@ -1,6 +1,6 @@
 # Content license
 
-Copyright (c) 2026 Matthieu
+Copyright (c) 2026 Aohzan
 
 The exercise content of kine-routine is licensed under the
 [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
@@ -14,7 +14,7 @@ It covers, in `src/exercises/`:
 - the figure data (poses and views) and the figures drawn from them.
 
 You may share and adapt this content for non-commercial purposes, if you credit
-"kine-routine by Matthieu" with a link to <https://github.com/Aohzan/kine-routine>,
+"kine-routine by Aohzan" with a link to <https://github.com/Aohzan/kine-routine>,
 state your changes, and distribute your adaptations under the same license.
 
 The source code is licensed separately under the MIT license, see
