@@ -22,6 +22,7 @@ program, share it by link or QR code, follow it with a guided timer. No server.
 | `src/test/programs.ts` | Reference programs of the tests, including the prototype session (56 steps, 1030 s) |
 | `src/storage/` | `localStorage` with an in-memory fallback and cross-tab sync (`local.ts`): settings, saved programs (`programs.ts`, saved at the first session), sessions (`history.ts`), JSON export and import (`backup.ts`) |
 | `index.html`, `vite.config.ts` | Entry page (with the CSP), base path `/kine-routine/` |
+| `public/` | Favicon, web app manifest, icons (PNG rendered by `scripts/icons.sh`) |
 | `scripts/release.sh` | Writes the released version in `package.json` |
 
 The remaining layout (print sheet, calendar…) is in

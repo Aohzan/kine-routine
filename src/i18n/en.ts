@@ -295,6 +295,17 @@ export const en: Messages = {
     persist: 'Protect the data',
     persistDenied: 'The browser refused: export your data from time to time.',
   },
+  install: {
+    link: 'Install the app',
+    title: 'Install the app',
+    ios: [
+      'Open the Share menu of the browser: the square with an arrow pointing up, sometimes under “⋯”.',
+      'Choose “Add to Home Screen”, then “Add”.',
+    ],
+    android: ['Open the browser menu (⋮).', 'Choose “Install” or “Add to Home screen”.'],
+    why: 'The app then opens full screen from the home screen, and Safari no longer deletes its data after 7 days without a visit.',
+    close: 'Close',
+  },
   disclaimer:
     'This app does not replace a health professional. Follow the program your physiotherapist gave you, and stop an exercise that causes pain.',
   footer: {

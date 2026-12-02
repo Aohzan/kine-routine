@@ -788,3 +788,16 @@ button {
   align-items: center;
   gap: 8px;
 }
+
+.install-steps {
+  padding-left: 1.3em;
+  font-size: 18px;
+}
+
+.install-steps li {
+  margin-bottom: 8px;
+}
+
+.site-footer p:empty {
+  display: none;
+}
