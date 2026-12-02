@@ -1,0 +1,53 @@
+# AGENTS.md
+
+Static web app (Vite, TypeScript, Preact) published on GitHub Pages at
+`https://aohzan.github.io/kine-routine/`: build a physiotherapy exercise
+program, share it by link or QR code, follow it with a guided timer. No server.
+[PLAN.md](PLAN.md) (in French) holds the design and the delivery batches.
+
+## Layout
+
+| Path | Content |
+| --- | --- |
+| `src/main.tsx`, `src/app.tsx` | Bootstrap and root component |
+| `index.html`, `vite.config.ts` | Entry page (with the CSP), base path `/kine-routine/` |
+| `scripts/release.sh` | Writes the released version in `package.json` |
+
+The target layout (`src/exercises/`, `src/engine/`, `src/codec/`…) is in
+section 1 of `PLAN.md`: add a row here when a directory lands.
+
+## Conventions
+
+- Code, comments, README and commits in English; `PLAN.md` stays in French.
+- Every user-facing text exists in French and English; exercise texts are
+  `{ fr, en }` objects.
+- An exercise `id` never changes once published: shared links hold it. Rename
+  through `aliases`.
+- A shared link holds every value of the program explicitly, never "the default
+  of the exercise": changing a default must not alter a program already sent.
+- The link format is versioned (`#/p/<version>.<payload>`): a change to the
+  format adds a version and a migration, and old links keep decoding.
+- Title and notes of a program come from links anyone can craft: render them as
+  text, never as HTML.
+- No resource loaded from another origin at runtime (fonts are self-hosted): the
+  app must work offline and leak nothing.
+- Licenses: code under MIT (`LICENSE`), exercise texts and figures under
+  CC BY-NC-SA 4.0 (`LICENSE-CONTENT.md`).
+- `.npmrc` sets `ignore-scripts=true`: a dependency that needs an install script
+  has to be justified.
+
+## Commands
+
+Tools come from `mise.toml` (no version younger than 7 days).
+
+- `mise run install`, then `mise run dev`.
+- `mise run lint`: prek hooks (Biome, tsc, Vitest, codespell, yamllint,
+  markdownlint, zizmor). `mise run test`: Vitest. `mise run build`: `dist/`.
+
+## Releases and deployment
+
+Conventional Commits are required (checked by `committed`). On `main`,
+`release.yml` runs semantic-release (`CHANGELOG.md`, version in `package.json`,
+tag `vX.Y.Z`), then builds that tag and deploys it to GitHub Pages. Only `feat`
+and `fix` release, so only they deploy; run the workflow by hand to redeploy
+without a release.
