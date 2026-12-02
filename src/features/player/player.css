@@ -1,0 +1,390 @@
+/* Charcoal timer band from the prototype, in both themes. */
+.player {
+  --fbg: #262321;
+  --limb: #efe9e3;
+  --limbf: #77716b;
+  --line: #3d3936;
+  --red: #ff5a48;
+  --band: #9db2c6;
+  --mute: #bdb6af;
+  --focus: #ffb4a9;
+  flex: 1;
+  background: #1d1b1a;
+  color: #f3efeb;
+  padding: 12px max(4vw, 12px) 32px;
+}
+
+.player-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  max-width: 1180px;
+  margin: 0 auto 10px;
+  font-size: 15px;
+}
+
+.player-bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.player-title {
+  font: 700 22px / 1.1 var(--font-display);
+  flex: 1;
+}
+
+.player-left {
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+
+.item-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  max-width: 1180px;
+  margin: 0 auto 14px;
+  scrollbar-width: thin;
+}
+
+.item-tabs button {
+  position: relative;
+  flex: 1 0 auto;
+  overflow: hidden;
+  background: #2c2826;
+  color: #cfc8c1;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.item-tabs button.current {
+  background: #f3efeb;
+  color: #1d1b1a;
+}
+
+.item-tabs button.done {
+  color: #8c857f;
+  text-decoration: line-through;
+}
+
+.item-tabs i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--red);
+}
+
+/* Phone: timer, figure, instructions. Computer: figure and instructions left, timer right. */
+.player-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "timer" "stage" "howto";
+  gap: 18px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+@media (min-width: 761px) {
+  .player-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-areas: "stage timer" "howto timer";
+    gap: clamp(16px, 3vw, 36px);
+    align-items: start;
+  }
+
+  .player-timer {
+    position: sticky;
+    top: 12px;
+  }
+}
+
+.player-timer {
+  grid-area: timer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.player-stage {
+  grid-area: stage;
+}
+
+.player-howto {
+  grid-area: howto;
+}
+
+.player-howto h2 {
+  font-size: clamp(30px, 4vw, 40px);
+  margin: 0;
+}
+
+.player-howto .target {
+  color: var(--red);
+  margin: 2px 0 12px;
+}
+
+.player-howto .variant {
+  font-size: 17px;
+  color: #d4cdc6;
+  margin: 12px 0 0;
+  padding-left: 12px;
+  border-left: 3px solid #4a4542;
+}
+
+.item-note {
+  border-left: 3px solid var(--red);
+  padding-left: 12px;
+  font-style: italic;
+}
+
+.ring {
+  position: relative;
+  width: min(100%, 300px);
+  aspect-ratio: 1;
+}
+
+.ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke-width: 6;
+}
+
+.ring-track {
+  stroke: #3d3936;
+}
+
+.ring-arc {
+  stroke: #9db2c6;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.1s linear;
+}
+
+.ring-arc.effort {
+  stroke: var(--red);
+}
+
+.ring-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 12%;
+}
+
+.ring .phase {
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--mute);
+}
+
+.ring .phase.effort {
+  color: var(--red);
+}
+
+.ring .big {
+  font: 700 clamp(72px, 14vw, 120px) / 0.9 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.ring .who {
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.ring .reps {
+  color: var(--mute);
+  font-size: 15px;
+}
+
+.set-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.set-dots li {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  font-size: 13px;
+  border: 2px solid #4a4542;
+  color: var(--mute);
+}
+
+.set-dots li.left {
+  border-color: color-mix(in srgb, var(--red) 55%, #4a4542);
+}
+
+.set-dots li.done {
+  background: #9db2c6;
+  border-color: #9db2c6;
+  color: #1d1b1a;
+}
+
+.set-dots li.left.done {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+.set-dots li.current {
+  outline: 2px solid #f3efeb;
+  outline-offset: 2px;
+  color: #f3efeb;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.controls button {
+  min-height: 48px;
+  min-width: 48px;
+  border-radius: 10px;
+  border: 1px solid #4a4542;
+  background: #2c2826;
+  font-weight: 600;
+  padding: 0 14px;
+}
+
+.controls .go {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+  min-width: 150px;
+  font-size: 18px;
+}
+
+.options {
+  display: flex;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.options input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--red);
+}
+
+.player .next,
+.player .hint {
+  color: var(--mute);
+  text-align: center;
+  min-height: 1.5em;
+  margin: 0;
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.bravo {
+  border: 0;
+  padding: 0;
+  background: none;
+  max-width: min(420px, calc(100% - 32px));
+  width: 100%;
+}
+
+.bravo::backdrop {
+  background: rgb(20 18 17 / 55%);
+}
+
+.bravo-box {
+  background: #1d1b1a;
+  color: #f3efeb;
+  border-radius: 20px;
+  padding: 28px 32px;
+  text-align: center;
+  box-shadow: 0 10px 0 #c42f22;
+  animation: pop 0.6s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.bravo h2 {
+  font: 700 clamp(56px, 14vw, 88px) / 0.9 var(--font-display);
+  color: #ff5a48;
+  margin: 0;
+}
+
+.bravo p {
+  font-size: 18px;
+}
+
+.bravo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.bravo .button:not(.primary) {
+  color: #f3efeb;
+  border-color: #4a4542;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.4) rotate(-6deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .ring {
+    width: min(100%, 240px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-arc {
+    transition: none;
+  }
+
+  .bravo-box {
+    animation: none;
+  }
+}

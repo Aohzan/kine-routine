@@ -23,3 +23,12 @@ export function describeSettings(item: ItemSettings, m: Messages): string {
   }
   return parts.join(' · ');
 }
+
+/** "m:ss" clock, e.g. 125 s gives "2:05". */
+export function formatClock(seconds: number): string {
+  const total = Math.max(0, Math.round(seconds));
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
+}
+
+/** Minutes, rounded, at least 1. */
+export const toMinutes = (seconds: number) => Math.max(1, Math.round(seconds / 60));

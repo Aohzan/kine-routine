@@ -9,19 +9,23 @@ program, share it by link or QR code, follow it with a guided timer. No server.
 
 | Path | Content |
 | --- | --- |
-| `src/main.tsx`, `src/app.tsx`, `src/router.ts` | Bootstrap, routes of the fragment (`#/exercises/<id>`) |
+| `src/main.tsx`, `src/app.tsx`, `src/router.ts` | Bootstrap, routes of the fragment (`#/exercises/<id>`, `#/p/<payload>`, `#/p/<payload>/play`) |
 | `src/domain/` | Types, tag values, Valibot schemas (with a compile-time check against the types) |
 | `src/exercises/<id>.ts` | One exercise per file, loaded by `registry.ts` with `import.meta.glob`; `_template.ts` is the model |
 | `src/exercises/validate.ts` | Checks beyond the types (file name, interpolable poses, viewBox); `registry.test.ts` runs it in the build |
+| `src/codec/` | Program links: `v1.ts` (tuple format, frozen), `url.ts` (version, deflate-raw, base64url, validation) |
+| `src/engine/` | Pure timer logic: side sequence, steps of a session, stages, player state machine (injected clock) |
+| `src/cues/` | Beeps (Web Audio), voice (speechSynthesis), screen wake lock |
 | `src/figure/` | SVG figures: geometry, `Figure`, `Slideshow` |
 | `src/i18n/` | `fr.ts` (reference), `en.ts` (same keys, checked by tsc), `format.ts` |
-| `src/features/` | Pages: home, library and exercise sheet, pose workshop (`#/dev/poses`, dev server only) |
+| `src/features/` | Pages: home (sample program), library and exercise sheet, program overview, player, pose workshop (`#/dev/poses`, dev server only) |
+| `src/test/programs.ts` | Reference programs of the tests, including the prototype session (56 steps, 1030 s) |
 | `src/storage/settings.ts` | Language and theme, in `localStorage` |
 | `index.html`, `vite.config.ts` | Entry page (with the CSP), base path `/kine-routine/` |
 | `scripts/release.sh` | Writes the released version in `package.json` |
 
-The remaining layout (`src/engine/`, `src/codec/`…) is in section 1 of
-`PLAN.md`: add a row here when a directory lands.
+The remaining layout (`src/storage/` for programs and history…) is in
+section 1 of `PLAN.md`: add a row here when a directory lands.
 
 ## Conventions
 
@@ -33,7 +37,8 @@ The remaining layout (`src/engine/`, `src/codec/`…) is in section 1 of
 - A shared link holds every value of the program explicitly, never "the default
   of the exercise": changing a default must not alter a program already sent.
 - The link format is versioned (`#/p/<version>.<payload>`): a change to the
-  format adds a version and a migration, and old links keep decoding.
+  format adds a version and a migration, and old links keep decoding. Never
+  edit `src/codec/v1.ts` nor the frozen links of `src/codec/url.test.ts`.
 - Title and notes of a program come from links anyone can craft: render them as
   text, never as HTML.
 - No resource loaded from another origin at runtime (fonts are self-hosted): the

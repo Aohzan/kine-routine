@@ -511,3 +511,71 @@ button {
     transition: none;
   }
 }
+
+/* ---------- Program overview ---------- */
+
+.button.big {
+  min-height: 56px;
+  font-size: 18px;
+}
+
+.program-notes {
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 4px 18px 14px;
+  max-width: 70ch;
+}
+
+.program-notes p {
+  white-space: pre-line;
+}
+
+.program-items {
+  display: grid;
+  gap: 14px;
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+}
+
+.program-item {
+  display: grid;
+  grid-template-columns: minmax(0, 180px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.program-item.unknown {
+  grid-template-columns: minmax(0, 1fr);
+  color: var(--red);
+}
+
+.program-item h2 {
+  font-size: 24px;
+  margin: 0;
+}
+
+.item-figure {
+  background: var(--bg);
+  border-radius: 10px;
+}
+
+.error-detail {
+  white-space: pre-wrap;
+  font-size: 14px;
+}
+
+@media (max-width: 520px) {
+  .program-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

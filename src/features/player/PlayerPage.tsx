@@ -1,0 +1,328 @@
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { unlockAudio } from '../../cues/audio';
+import { playCue } from '../../cues/cues';
+import { stopVoice } from '../../cues/voice';
+import { keepScreenOn, releaseScreen } from '../../cues/wake-lock';
+import type { Program } from '../../domain/types';
+import { createPlayer, remainingSeconds } from '../../engine/player';
+import { activeStage } from '../../engine/progression';
+import { buildSteps, isEffort, type Step, totalSeconds } from '../../engine/steps';
+import { getExercise } from '../../exercises/registry';
+import { Slideshow } from '../../figure/Slideshow';
+import { localize, type Messages, messages } from '../../i18n';
+import { formatClock, toMinutes } from '../../i18n/format';
+import { settings, updateSettings } from '../../storage/settings';
+import { launchConfetti } from '../../ui/confetti';
+import { today } from '../program/Overview';
+import { Ring } from './Ring';
+import './player.css';
+
+/** "Left side · 2 of 4", or "Set 2 of 3" for a bilateral exercise. */
+function describeSet(step: Step, m: Messages) {
+  return step.side
+    ? m.player.sideSet(m.player.side[step.side], step.set, step.setsOnSide)
+    : m.player.set(step.set, step.setsOnSide);
+}
+
+function isTyping(target: EventTarget | null) {
+  return (
+    target instanceof HTMLElement &&
+    ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(target.tagName)
+  );
+}
+
+export function PlayerPage({ payload, program }: { payload: string; program: Program }) {
+  const m = messages.value;
+  const exerciseOf = (item: number) => getExercise(program.items[item]?.exercise ?? '');
+  const steps = useMemo(
+    () => buildSteps(program, activeStage(program, today()), (id) => !!getExercise(id)),
+    [program],
+  );
+  const [announcement, setAnnouncement] = useState('');
+  const [bravo, setBravo] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const confetti = useRef<HTMLCanvasElement>(null);
+
+  const player = useMemo(
+    () =>
+      createPlayer(steps, performance, (event) => {
+        playCue(event, exerciseOf);
+        if (event.type === 'step' && !event.late) {
+          const name = exerciseOf(event.step.item);
+          setAnnouncement(
+            `${messages.value.player.phases[event.step.kind]} · ${name ? localize(name.name) : ''} · ${describeSet(event.step, messages.value)}`,
+          );
+        }
+        if (event.type === 'finish') {
+          releaseScreen();
+          setBravo(true);
+          if (confetti.current) launchConfetti(confetti.current);
+        }
+      }),
+    [steps],
+  );
+
+  const { index, elapsedMs, running, finished } = player.state.value;
+  const toggle = () => {
+    unlockAudio();
+    player.toggle();
+  };
+
+  useEffect(() => {
+    const timer = setInterval(() => player.update(), 100);
+    const onVisible = () => {
+      if (document.visibilityState !== 'visible') return;
+      player.update();
+      if (player.state.value.running) void keepScreenOn();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisible);
+      player.pause();
+      stopVoice();
+      releaseScreen();
+    };
+  }, [player]);
+
+  useEffect(() => {
+    if (running) void keepScreenOn();
+    else releaseScreen();
+  }, [running]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.ctrlKey || event.metaKey || event.altKey || dialog.current?.open) return;
+      if (event.code === 'Space' && !isTyping(event.target)) {
+        event.preventDefault();
+        unlockAudio();
+        player.toggle();
+      } else if (event.key === 'ArrowRight') player.next();
+      else if (event.key === 'ArrowLeft') player.prev();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [player]);
+
+  useEffect(() => {
+    if (bravo) dialog.current?.showModal();
+    else dialog.current?.close();
+  }, [bravo]);
+
+  const step = steps[index];
+  if (!step) {
+    return (
+      <main id="main" class="page">
+        <p>{m.program.unknown(program.items.map((item) => item.exercise).join(', '))}</p>
+      </main>
+    );
+  }
+
+  const exercise = exerciseOf(step.item);
+  const item = program.items[step.item];
+  const name = exercise ? localize(exercise.name) : '';
+  const fresh = index === 0 && elapsedMs === 0;
+  const remaining = step.seconds - elapsedMs / 1000;
+  const fraction = finished
+    ? 0
+    : step.kind === 'manual'
+      ? 1
+      : Math.max(0, remaining / step.seconds);
+  const big = finished
+    ? '✓'
+    : step.kind === 'manual'
+      ? formatClock(elapsedMs / 1000)
+      : String(Math.ceil(remaining));
+  const next = steps[index + 1];
+  const nextExercise = next && next.item !== step.item ? exerciseOf(next.item) : undefined;
+  const nextText = finished
+    ? ''
+    : !next
+      ? m.player.last
+      : nextExercise
+        ? m.player.upNext(localize(nextExercise.name))
+        : isEffort(step) && next.side && next.side !== step.side
+          ? m.player.upNext(m.player.side[next.side])
+          : '';
+  const itemSlots = steps.filter((s) => s.item === step.item && isEffort(s));
+  const items = [...new Set(steps.map((s) => s.item))];
+  const efforts = steps.filter(isEffort);
+  const setupProgress = step.kind === 'setup' ? Math.min(1, elapsedMs / (step.seconds * 1000)) : 1;
+
+  return (
+    <main id="main" class="player">
+      <div class="player-bar">
+        <a href={`#/p/${payload}`}>← {m.player.back}</a>
+        <span class="player-title" lang={program.lang}>
+          {program.title}
+        </span>
+        <span class="player-left">
+          {m.player.remaining(formatClock(remainingSeconds(steps, index, elapsedMs)))}
+        </span>
+      </div>
+      <nav class="item-tabs" aria-label={m.player.exercises}>
+        {items.map((i) => {
+          const itemSteps = efforts.filter((s) => s.item === i);
+          const done = itemSteps.filter((s) => steps.indexOf(s) < index).length;
+          const state = finished || i < step.item ? 'done' : i === step.item ? 'current' : '';
+          const tabExercise = exerciseOf(i);
+          return (
+            <button
+              key={i}
+              type="button"
+              class={state}
+              aria-current={i === step.item ? 'step' : undefined}
+              onClick={() => player.jumpToItem(i)}
+            >
+              {tabExercise ? localize(tabExercise.name) : ''}
+              <i
+                style={{
+                  width: `${state === 'done' ? 100 : state === 'current' ? (100 * done) / itemSteps.length : 0}%`,
+                }}
+              />
+            </button>
+          );
+        })}
+      </nav>
+      <div class="player-grid">
+        <section class="player-timer">
+          <Ring fraction={fraction} hold={isEffort(step) && !finished}>
+            <span class={`phase${isEffort(step) ? ' effort' : ''}`}>
+              {finished ? m.player.phases.finished : m.player.phases[step.kind]}
+            </span>
+            <span class="big" aria-hidden="true">
+              {big}
+            </span>
+            <span class="who">{finished ? '' : describeSet(step, m)}</span>
+            {!finished && step.reps !== undefined && (
+              <span class="reps">{m.player.reps(step.reps)}</span>
+            )}
+          </Ring>
+          <ol class="set-dots" aria-label={m.player.sets}>
+            {itemSlots.map((s) => {
+              const done = finished || s.slot < step.slot;
+              const label = s.side ? m.player.sideShort[s.side] : String(s.set);
+              return (
+                <li
+                  key={s.slot}
+                  class={`${s.side ?? ''}${done ? ' done' : ''}${s.slot === step.slot && !finished ? ' current' : ''}`}
+                  title={describeSet(s, m)}
+                >
+                  {label}
+                </li>
+              );
+            })}
+          </ol>
+          <div class="controls">
+            <button type="button" aria-label={m.player.prev} onClick={() => player.prev()}>
+              ◀
+            </button>
+            {step.kind === 'manual' && running ? (
+              <button type="button" class="go" onClick={() => player.done()}>
+                {m.player.done}
+              </button>
+            ) : (
+              <button type="button" class="go" onClick={toggle}>
+                {running ? m.player.pause : fresh || finished ? m.player.start : m.player.resume}
+              </button>
+            )}
+            <button type="button" aria-label={m.player.next} onClick={() => player.next()}>
+              ▶
+            </button>
+            <button type="button" onClick={() => player.restart()}>
+              {m.player.restart}
+            </button>
+          </div>
+          {step.kind === 'manual' && running && (
+            <p class="hint">
+              {m.player.manualHint}{' '}
+              <button type="button" class="link-button" onClick={toggle}>
+                {m.player.pause}
+              </button>
+            </p>
+          )}
+          <div class="options">
+            <label>
+              <input
+                type="checkbox"
+                checked={settings.value.beeps}
+                onChange={(event) => updateSettings({ beeps: event.currentTarget.checked })}
+              />{' '}
+              {m.player.beeps}
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                checked={settings.value.voice}
+                onChange={(event) => {
+                  updateSettings({ voice: event.currentTarget.checked });
+                  if (!event.currentTarget.checked) stopVoice();
+                }}
+              />{' '}
+              {m.player.voice}
+            </label>
+          </div>
+          <p class="next">{nextText}</p>
+          <p class="sr-only" aria-live="polite">
+            {announcement}
+          </p>
+        </section>
+        <section class="stage player-stage">
+          {exercise && <Slideshow views={exercise.views} name={name} progress={setupProgress} />}
+        </section>
+        <section class="player-howto">
+          {exercise && (
+            <>
+              <h2>{name}</h2>
+              <p class="target">{localize(exercise.target)}</p>
+              {item?.note && (
+                <p class="item-note" lang={program.lang}>
+                  {item.note}
+                </p>
+              )}
+              <ol class="steps">
+                {exercise.steps.map((s) => (
+                  <li key={s.en}>{localize(s)}</li>
+                ))}
+              </ol>
+              {exercise.variants?.map((variant) => (
+                <p key={variant.en} class="variant">
+                  {localize(variant)}
+                </p>
+              ))}
+              {exercise.cautions && (
+                <ul class="notes cautions">
+                  {exercise.cautions.map((caution) => (
+                    <li key={caution.en}>{localize(caution)}</li>
+                  ))}
+                </ul>
+              )}
+            </>
+          )}
+        </section>
+      </div>
+      <canvas ref={confetti} class="confetti" />
+      {/* biome-ignore lint/a11y/useKeyWithClickEvents: a click on the backdrop closes the dialog; Escape already does natively. */}
+      <dialog
+        ref={dialog}
+        class="bravo"
+        aria-labelledby="bravo-title"
+        onClose={() => setBravo(false)}
+        onClick={(event) => event.target === dialog.current && setBravo(false)}
+      >
+        <div class="bravo-box">
+          <h2 id="bravo-title">{m.finish.title}</h2>
+          <p>{m.finish.summary(items.length, efforts.length, toMinutes(totalSeconds(steps)))}</p>
+          <p class="bravo-actions">
+            <button type="button" class="button primary" onClick={() => setBravo(false)}>
+              {m.finish.close}
+            </button>
+            <a class="button" href={`#/p/${payload}`}>
+              {m.finish.back}
+            </a>
+          </p>
+        </div>
+      </dialog>
+    </main>
+  );
+}

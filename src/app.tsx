@@ -1,10 +1,16 @@
+import { computed } from '@preact/signals';
 import type { FunctionComponent } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { Home } from './features/home/Home';
 import { ExercisePage } from './features/library/ExercisePage';
 import { Library } from './features/library/Library';
+import { ProgramRoute } from './features/program/ProgramRoute';
 import { messages } from './i18n';
 import { route } from './router';
+
+/** The player fills the screen: no footer under it. */
+const isPlayer = computed(() => route.value[0] === 'p' && route.value[2] === 'play');
+
 import { Footer } from './ui/Footer';
 import { Header } from './ui/Header';
 import { NotFound } from './ui/NotFound';
@@ -24,6 +30,9 @@ function Page() {
   if (first === 'exercises' && rest.length === 0) {
     return second === undefined ? <Library /> : <ExercisePage id={second} />;
   }
+  if (first === 'p' && second !== undefined && rest.length <= 1) {
+    return <ProgramRoute payload={second} view={rest[0]} />;
+  }
   if (import.meta.env.DEV && first === 'dev' && second === 'poses') return <DevPosesLoader />;
   return <NotFound />;
 }
@@ -36,7 +45,7 @@ export function App() {
       </a>
       <Header />
       <Page />
-      <Footer />
+      {!isPlayer.value && <Footer />}
     </>
   );
 }
