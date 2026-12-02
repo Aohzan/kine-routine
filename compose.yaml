@@ -1,0 +1,14 @@
+---
+# End-to-end tests in the official Playwright image, at the version of
+# @playwright/test: run them with `mise run e2e`, which sets PLAYWRIGHT_VERSION.
+services:
+  e2e:
+    image: mcr.microsoft.com/playwright:v${PLAYWRIGHT_VERSION:?run mise run e2e}-noble
+    working_dir: /app
+    volumes:
+      - .:/app
+    environment:
+      CI: ${CI:-}
+    ipc: host
+    init: true
+    command: npx playwright test

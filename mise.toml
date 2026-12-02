@@ -7,6 +7,7 @@ prek = "latest"
 node = "lts"
 zizmor = "latest"
 committed = "latest"
+docker-compose = "latest"
 
 [tasks.install]
 description = "Install development dependencies and git hooks"
@@ -22,6 +23,10 @@ run = "prek run --all-files"
 [tasks.test]
 description = "Run the Vitest suite"
 run = "npm test"
+
+[tasks.e2e]
+description = "Run the Playwright tests on the built site, in the official Playwright image"
+run = "PLAYWRIGHT_VERSION=$(node -p \"require('@playwright/test/package.json').version\") docker-compose run --rm e2e"
 
 [tasks.dev]
 description = "Start the Vite dev server"

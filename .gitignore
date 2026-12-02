@@ -3,3 +3,5 @@
 /dist/
 /coverage/
 /mise.local.toml
+/test-results/
+/playwright-report/

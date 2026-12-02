@@ -111,12 +111,48 @@ jobs:
           path: dist/
           retention-days: 7
 
+  e2e:
+    name: End-to-end tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Playwright in its official image
+        # Same command as `mise run e2e`, with the Compose plugin of the runner.
+        run: |
+          PLAYWRIGHT_VERSION="$(node -p "require('@playwright/test/package.json').version")"
+          export PLAYWRIGHT_VERSION
+          docker compose run --rm e2e
+
+      - name: Upload the traces of the failed tests
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 7
+
   # Dependabot updates are merged once the checks passed, except semver-major
   # ones. RELEASE_TOKEN (an Actions and a Dependabot secret) makes the merge
   # trigger the release workflow.
   dependabot:
     name: Dependabot merge
-    needs: [lint, tests, build]
+    needs: [lint, tests, build, e2e]
     # Opened by Dependabot from a branch of the repository. The called workflow
     # also checks the last push came from Dependabot, with its commits.
     if: >-
