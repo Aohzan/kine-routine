@@ -2,6 +2,7 @@ import { computed } from '@preact/signals';
 import type { FunctionComponent } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { BuilderRoute } from './features/builder/Builder';
+import { History } from './features/history/History';
 import { Home } from './features/home/Home';
 import { ExercisePage } from './features/library/ExercisePage';
 import { Library } from './features/library/Library';
@@ -37,6 +38,7 @@ function Page() {
     return <ProgramRoute payload={second} view={rest[0]} />;
   }
   if (first === 'programs' && second === undefined) return <Programs />;
+  if (first === 'history' && second === undefined) return <History />;
   // Keyed on the navigation: the builder rewrites its own fragment.
   if (first === 'new' && second === undefined) return <BuilderRoute key={navigation.value} />;
   if (first === 'edit' && second !== undefined && rest.length === 0) {

@@ -323,7 +323,7 @@
   border: 0;
   padding: 0;
   background: none;
-  max-width: min(420px, calc(100% - 32px));
+  max-width: min(480px, calc(100% - 24px));
   width: 100%;
 }
 
@@ -332,8 +332,16 @@
 }
 
 .bravo-box {
-  background: #1d1b1a;
-  color: #f3efeb;
+  /* Charcoal in both themes: the shared components read these tokens. */
+  --bg: #1d1b1a;
+  --ink: #f3efeb;
+  --panel: #2c2826;
+  --line: #4a4542;
+  --mute: #bdb6af;
+  background: var(--bg);
+  color: var(--ink);
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
   border-radius: 20px;
   padding: 28px 32px;
   text-align: center;
@@ -358,9 +366,19 @@
   justify-content: center;
 }
 
-.bravo .button:not(.primary) {
-  color: #f3efeb;
-  border-color: #4a4542;
+.bravo .rating {
+  text-align: left;
+}
+
+.bravo .rating h3,
+.bravo .scale legend {
+  text-align: center;
+  width: 100%;
+}
+
+.bravo .field-hint {
+  font-size: 14px;
+  text-align: center;
 }
 
 @keyframes pop {

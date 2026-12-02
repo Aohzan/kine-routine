@@ -1,9 +1,9 @@
-import { effect, signal } from '@preact/signals';
+import { signal } from '@preact/signals';
 import * as v from 'valibot';
 import { encodeV1 } from '../codec/v1';
 import { ProgramSchema } from '../domain/schemas';
 import type { Program } from '../domain/types';
-import { readJson, writeJson } from './local';
+import { newId, persist, readJson } from './local';
 
 export interface SavedProgram {
   readonly id: string;
@@ -48,11 +48,6 @@ export function findSaved(program: Program): SavedProgram | undefined {
   return savedPrograms.value.find((saved) => fingerprint(saved.program) === print);
 }
 
-const newId = () =>
-  typeof crypto !== 'undefined' && 'randomUUID' in crypto
-    ? crypto.randomUUID()
-    : `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`;
-
 /**
  * Saves a program: replaces the entry `id` when given, else reuses the entry
  * with the same content, else adds one. Returns the id of the entry.
@@ -92,22 +87,4 @@ export function deleteProgram(id: string) {
 export const byRecency = (a: SavedProgram, b: SavedProgram) =>
   (b.lastPlayedAt ?? b.updatedAt).localeCompare(a.lastPlayedAt ?? a.updatedAt);
 
-/** Saves the list on every change, and follows the changes made in other tabs. */
-export function persistPrograms() {
-  let fromOtherTab = false;
-  const stop = effect(() => {
-    const value = savedPrograms.value;
-    if (!fromOtherTab) writeJson(KEY, value);
-  });
-  const onStorage = (event: StorageEvent) => {
-    if (event.key !== KEY) return;
-    fromOtherTab = true;
-    savedPrograms.value = parseSavedPrograms(readJson(KEY));
-    fromOtherTab = false;
-  };
-  window.addEventListener('storage', onStorage);
-  return () => {
-    stop();
-    window.removeEventListener('storage', onStorage);
-  };
-}
+export const persistPrograms = () => persist(KEY, savedPrograms, parseSavedPrograms);
