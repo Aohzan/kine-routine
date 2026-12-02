@@ -20,8 +20,10 @@ repos:
     rev: v2.4.3
     hooks:
       - id: codespell
-        # PLAN.md is in French; CHANGELOG.md is written by semantic-release.
-        exclude: ^(PLAN\.md|CHANGELOG\.md|package-lock\.json)$
+        # French is not English: PLAN.md, the French dictionary and the `fr:`
+        # texts of the exercises. CHANGELOG.md is written by semantic-release.
+        exclude: ^(PLAN\.md|CHANGELOG\.md|package-lock\.json|src/i18n/fr\.ts)$
+        args: ["--ignore-regex", "\\bfr: .*"]
 
   - repo: https://github.com/adrienverge/yamllint
     rev: v1.38.0
