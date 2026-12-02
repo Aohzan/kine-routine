@@ -1,6 +1,6 @@
 {
   "name": "kine-routine",
-  "version": "0.0.0-development",
+  "version": "1.0.0",
   "private": true,
   "description": "Build a physiotherapy exercise program, share it by link or QR code, and follow it with a guided timer.",
   "license": "MIT",
