@@ -28,7 +28,7 @@
     "valibot": "^1.5.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.9",
+    "@biomejs/biome": "^2.6.10",
     "@playwright/test": "^1.65.1",
     "@preact/preset-vite": "^2.10.6",
     "@semantic-release/changelog": "^7.0.0",
