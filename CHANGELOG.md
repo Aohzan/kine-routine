@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/Aohzan/kine-routine/compare/v1.1.0...v1.1.1) (2026-12-17)
+
+### Bug Fixes
+
+* bump @fontsource/barlow-condensed from 5.3.0 to 5.3.1 ([#18](https://github.com/Aohzan/kine-routine/issues/18)) ([72e924a](https://github.com/Aohzan/kine-routine/commit/72e924a6787787cee4c06a4bbadcd5f47a15b22b))
+* bump @preact/signals from 2.11.4 to 2.12.0 ([#22](https://github.com/Aohzan/kine-routine/issues/22)) ([78252ac](https://github.com/Aohzan/kine-routine/commit/78252acc44b1db4a0a9576b41fb3c8d0cb21bd0e))
+
 ## [1.1.0](https://github.com/Aohzan/kine-routine/compare/v1.0.0...v1.1.0) (2026-12-02)
 
 ### Features
