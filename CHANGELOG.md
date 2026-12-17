@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.2](https://github.com/Aohzan/kine-routine/compare/v1.1.1...v1.1.2) (2026-12-17)
+
+### Bug Fixes
+
+* bump preact from 11.2.0 to 11.3.0 ([#21](https://github.com/Aohzan/kine-routine/issues/21)) ([e390987](https://github.com/Aohzan/kine-routine/commit/e3909875958fdce7059f1d33c8878cfcdbba99d6))
+
 ## [1.1.1](https://github.com/Aohzan/kine-routine/compare/v1.1.0...v1.1.1) (2026-12-17)
 
 ### Bug Fixes
