@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.3](https://github.com/Aohzan/kine-routine/compare/v1.1.2...v1.1.3) (2026-12-24)
+
+### Bug Fixes
+
+* bump @fontsource/inter from 5.3.0 to 5.3.2 ([#24](https://github.com/Aohzan/kine-routine/issues/24)) ([217553c](https://github.com/Aohzan/kine-routine/commit/217553c534858ee3223e71148b4638aa4878de14))
+
 ## [1.1.2](https://github.com/Aohzan/kine-routine/compare/v1.1.1...v1.1.2) (2026-12-17)
 
 ### Bug Fixes
