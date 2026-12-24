@@ -21,7 +21,7 @@
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.1",
-    "@fontsource/inter": "^5.3.0",
+    "@fontsource/inter": "^5.3.2",
     "@preact/signals": "^2.12.0",
     "preact": "^11.3.0",
     "uqr": "^0.1.3",
